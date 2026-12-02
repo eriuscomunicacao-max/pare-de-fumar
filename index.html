@@ -1,0 +1,1736 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Couch GG</title>
+<link rel="icon" href="/static/logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+:root{--bg:#0b0719;--side:#100a26;--card:#1a1038;--card2:#140c2e;--line:#2f2060;--text:#f3eeff;--muted:#a79bd1;--pri:#7c3aed;--pri2:#a07bff;--red:#ff5c7a;--green:#2ee59d;--gold:#f5c451}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 20% -10%,#241352 0%,transparent 60%),var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+button,input{font:inherit}
+.logoimg{display:block;width:100%;height:auto;mix-blend-mode:screen;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 50% 50%,#000 55%,transparent 100%)}
+#auth .logoimg{max-width:400px;margin:0 auto;aspect-ratio:2.3/1}
+aside .logoimg{aspect-ratio:2.4/1;margin:-4px 0 14px;cursor:pointer}
+aside .logoimg:focus-visible{outline:2px solid var(--pri2);border-radius:12px}
+.toast{position:fixed;bottom:22px;right:22px;background:#3a1230;border:1px solid var(--red);padding:12px 16px;border-radius:12px;z-index:99;max-width:380px;font-size:14px}
+.logo{display:flex;align-items:center;gap:10px;justify-content:center}
+.logo i{font-size:40px;color:var(--pri2)}
+.logo .bn{font-size:24px;font-weight:700;line-height:1.05}.logo .bn span{color:var(--pri2)}
+.card{background:linear-gradient(145deg,#231452,#170d38);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.btn{background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:600;cursor:pointer;width:100%}
+.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.inline{width:auto}
+/* entrada */
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.authbox{width:100%;max-width:430px;display:flex;flex-direction:column;gap:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0f0826;border-radius:12px;padding:5px;margin-bottom:16px}
+.tabs button{background:transparent;border:0;color:var(--muted);padding:10px;border-radius:9px;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--pri);color:#fff}
+label.c{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+input[type=text],input[type=password]{width:100%;background:#0f0826;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px 14px}
+input:focus{outline:2px solid var(--pri2);outline-offset:0}
+.nota{font-size:12.5px;color:var(--muted);line-height:1.5;margin:14px 0}
+.msg{margin:12px 0 0;padding:10px 12px;border-radius:10px;font-size:14px;background:#3a1230;border:1px solid var(--red)}
+.msg.ok{background:#0e3326;border-color:var(--green)}
+.iconebox{display:flex;align-items:center;gap:16px;margin:14px 0}
+.iconebox img{width:84px;height:84px;border-radius:50%;border:3px solid var(--pri2)}
+/* app */
+#app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside{background:linear-gradient(180deg,#140b30,#0e0822);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+aside .logo{margin-bottom:26px}aside .logo i{font-size:30px}aside .logo .bn{font-size:19px}
+.nav{display:flex;align-items:center;gap:12px;background:transparent;border:0;color:var(--muted);padding:13px 14px;border-radius:13px;font-size:15px;text-align:left;cursor:pointer;width:100%}
+.nav i{font-size:21px}
+.nav.on{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;font-weight:600}
+.nav:disabled{opacity:.45;cursor:default}
+.nav small{margin-left:auto;font-size:10.5px;background:#2a1a5e;padding:2px 7px;border-radius:99px}
+.planobox{margin-top:auto;background:linear-gradient(145deg,#2a1670,#170d38);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px}
+.planobox i{color:var(--gold);font-size:22px;display:block;margin-bottom:6px}
+.planobox a{color:var(--pri2);font-weight:600;cursor:pointer}
+main{padding:22px 34px 18px;min-width:0;display:flex;flex-direction:column;min-height:100vh}
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:18px;margin-bottom:6px;min-height:48px}
+.topbar i{font-size:24px;color:var(--muted)}
+.dd{position:relative}
+.ib{background:none;border:0;padding:0;cursor:pointer;display:flex;align-items:center;position:relative}
+.ib:hover .av{border-color:#fff}.ib:hover>i{color:var(--text)}
+.bd{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.menu{position:absolute;right:0;top:calc(100% + 10px);width:300px;z-index:50;background:#150b33;border:1px solid rgba(160,120,255,.35);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6);padding:8px}
+.menu[hidden]{display:none}
+.menu .mh{display:flex;align-items:center;gap:12px;padding:10px 10px 12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px}
+.menu .mh img.pi{width:52px;height:52px;border-radius:50%;border:2px solid var(--pri2)}
+.menu .mh img.br{width:40px;height:40px;margin-left:auto;object-fit:contain}
+.menu .mh b{display:block;font-size:15px;color:var(--text)}
+.menu .mh span{display:block;font-size:12.5px;color:var(--muted)}
+.menu .pl{margin:2px 10px 8px;font-size:12.5px;color:var(--muted)}
+.menu .pl b{color:#f5c451}
+.menu button.mi{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;color:var(--text);padding:10px;border-radius:9px;font-size:14px;cursor:pointer;font-family:inherit;text-align:left}
+.menu button.mi:hover{background:rgba(160,120,255,.15)}
+.menu button.mi i{font-size:19px;color:var(--pri2)}
+.menu button.mi small{margin-left:auto;color:var(--muted);font-size:11.5px}
+.menu hr{border:0;border-top:1px solid rgba(255,255,255,.08);margin:6px 0}
+.menu .av-i{display:flex;gap:10px;padding:10px;border-radius:9px;cursor:pointer;font-size:13.5px;color:var(--text)}
+.menu .av-i:hover{background:rgba(160,120,255,.15)}
+.menu .av-i i{font-size:19px;color:#f5c451;flex:none}
+.menu .av-i span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.menu .vz2{padding:14px;text-align:center;color:var(--muted);font-size:13.5px}
+.evo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.ev{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);border-left:4px solid var(--muted)}
+.ev small{display:block;color:var(--muted);font-size:12.5px}.ev b{display:block;font-size:24px;margin:2px 0}
+.ev span{font-size:12.5px;color:var(--muted)}.ev span i{font-size:15px;vertical-align:-2px}
+.ev.up{border-color:var(--green)}.ev.up span{color:var(--green)}
+.ev.dn{border-color:var(--red)}.ev.dn span{color:var(--red)}
+.placa{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin-bottom:16px;padding:22px;border-color:#f5c45155;box-shadow:0 0 40px #f5c45126;background:radial-gradient(900px 300px at 100% 0%,#f5c45114,transparent 60%),var(--card)}
+.placa img{width:100%;border-radius:12px;display:block;box-shadow:0 10px 30px #0008}
+.placa h2{margin:0 0 8px;font-size:26px;line-height:1.2}.placa .ouro{color:var(--gold)}
+.placa .tot{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.placa .tot span{background:#ffffff10;border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:600}
+.placa .tot b{color:var(--gold)}
+.esc{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.deg{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px 18px;margin:0}
+.deg .emb{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 6px 14px #0009)}
+.deg .alvo{font-size:12px;font-weight:800;letter-spacing:.6px;margin:10px 0 4px}
+.deg .rp{font-size:30px;font-weight:800;line-height:1.1}.deg .rp small{font-size:15px;font-weight:700;color:var(--muted)}
+.deg .ex{font-size:14px;color:var(--text);margin:8px 0 0;line-height:1.4}
+.deg .ex.ouro{color:var(--gold);font-weight:700}
+.deg .req{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.deg .st{margin-top:12px;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px;background:#ffffff12;color:var(--muted)}
+.deg .st.entregue,.deg .st.liberado{background:#2ee59d26;color:var(--green)}
+.deg .st.espera{background:#f5c45126;color:var(--gold)}
+.deg .n{position:absolute;top:12px;left:14px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:#ffffff14;color:var(--muted)}
+.deg.final{border-color:#f5c45188;box-shadow:0 0 30px #f5c45126}
+.deg.na{opacity:.45}
+.meu{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.meu .ic{font-size:30px;color:var(--pri2)}
+.etp{margin-bottom:12px;padding:0;overflow:hidden}
+.etp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 20px;font-size:17px;font-weight:700}
+.etp>summary::-webkit-details-marker{display:none}
+.etp>summary .pill{margin-left:auto}
+.etp .corpo{padding:0 20px 18px}
+.etc{display:flex;align-items:center;gap:12px;padding:16px 20px;font-size:18px;font-weight:700}.etc .pill{margin-left:auto}
+.etp.feita{opacity:.7}.etp.atual{border-color:var(--pri2)}
+.mb{margin:10px 0}.mb .t{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px}
+.mb .t span{color:var(--muted)}
+.mb .b{height:9px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.mb .b i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7a3cf0,#2ee59d)}
+.hab{margin:14px 0 4px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pgfundo{position:fixed;inset:0;background:rgba(5,2,15,.78);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.pgfundo[hidden]{display:none}
+.pgcaixa{position:relative;width:100%;max-width:430px;max-height:92vh;overflow:auto;background:linear-gradient(145deg,#231452,#170d38);border:1px solid rgba(160,120,255,.4);border-radius:18px;padding:24px}
+.pgcaixa h3{margin:0 0 8px;font-size:19px}
+.pgvalor{background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.35);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.pgvalor>b{display:block;color:#f5c451;font-size:16px;margin-bottom:4px}
+.pgvalor p{margin:0 0 8px;font-size:13.5px;line-height:1.5}
+.pgvalor ul{list-style:none;margin:0 0 8px;padding:0;font-size:13.5px}
+.pgvalor li{display:flex;gap:8px;margin:3px 0}.pgvalor li i{color:var(--green);flex:none;margin-top:2px}
+.pgvalor small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4}
+.pgx{position:absolute;top:12px;right:12px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.pgimg{background:#fff;border-radius:14px;padding:10px;width:230px;height:230px;margin:6px auto 14px;display:flex;align-items:center;justify-content:center}
+.pgimg svg{width:100%;height:100%}
+.av{width:44px;height:44px;border-radius:50%;border:2px solid var(--pri2);background:var(--card)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;padding:20px 28px;border-radius:18px;border:1px solid var(--line);background-size:cover;background-position:center 22%;overflow:hidden}
+.head .who{display:flex;align-items:center;gap:16px;min-width:0}
+.head .who img{width:70px;height:70px;border-radius:50%;border:3px solid var(--pri2);background:var(--card)}
+.head h1{margin:0;font-size:28px}.head p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.pill{border:1px solid var(--pri);color:var(--pri2);border-radius:99px;padding:8px 16px;font-size:13px;white-space:nowrap}
+.pill.gold{border-color:#6b5320;color:var(--gold);background:#2a1f10}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.stat{position:relative;overflow:hidden}
+.stat i.big{position:absolute;right:14px;top:14px;font-size:26px;color:var(--pri2);opacity:.85}
+.stat small{color:var(--muted);font-size:14px}
+.stat b{display:block;font-size:34px;margin-top:6px}
+.stat em{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.card h3{margin:0 0 16px;font-size:18px;display:flex;align-items:center;gap:10px}
+.card h3 i{color:var(--pri2);font-size:24px}
+.row{display:flex;gap:12px;align-items:flex-start;margin-bottom:15px;font-size:15.5px;line-height:1.45}
+.sq{width:17px;height:17px;border:2px solid var(--red);border-radius:5px;flex:none;margin-top:3px}
+.sq.bom{border-color:var(--green)}.sq.neutro{border-color:var(--muted)}
+.row input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:var(--pri);flex:none}
+.plano{border-color:var(--pri)}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bottom .l{display:flex;align-items:center;gap:16px}
+.play{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#5b21b6);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.bottom p{margin:0}.bottom .t{font-weight:600;font-size:16px}.bottom .d{color:var(--muted);font-size:14px;margin-top:2px}
+.carregando{text-align:center;color:var(--muted);padding:80px 0}
+.carregando i{font-size:38px;color:var(--pri2);display:block;margin-bottom:12px;animation:g 1.4s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+/* chat */
+.chat{display:flex;flex-direction:column;min-height:520px;height:calc(100vh - 150px);padding:0;overflow:hidden}
+.msgs{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:78%;padding:12px 16px;border-radius:15px;line-height:1.55;font-size:15px;word-wrap:break-word}
+.m.u{align-self:flex-end;background:var(--pri)}
+.m.c{align-self:flex-start;background:#1d1242;border:1px solid var(--line)}
+.m.e{align-self:center;background:#3a1230;border:1px solid var(--red);font-size:14px}
+.sug{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}
+.sug button{background:transparent;border:1px solid var(--pri);color:var(--pri2);font-size:13px;padding:8px 14px;border-radius:99px;cursor:pointer}
+.sug button:hover,.sug button.prem{background:var(--pri);color:#fff}
+form.env{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--line)}
+form.env input{flex:1}
+/* tabela */
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--muted);font-weight:500;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid #20144a}
+td img{width:30px;height:30px;border-radius:50%;vertical-align:middle;margin-right:8px}
+.v{color:var(--green);font-weight:600}.d{color:var(--red);font-weight:600}
+.ctw{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.cthead{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cthead .cav{width:54px;height:54px;border-radius:50%;border:2px solid var(--pri)}
+.cinfo{flex:1;min-width:150px}.cinfo .rot{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.cinfo b{font-size:20px}
+.selo{padding:5px 12px;border-radius:99px;font-size:13px;font-weight:700;background:#2a1f55;color:var(--muted)}
+.selo.on{background:rgba(60,200,120,.15);color:var(--green)}
+.ctlin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ctlin b{display:block;font-size:15px}.ctlin span{color:var(--muted);font-size:13px}
+details.ctsenha{display:block}details.ctsenha summary{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;list-style:none}
+details.ctsenha summary::-webkit-details-marker{display:none}details.ctsenha[open] summary>i{transform:rotate(180deg)}
+details.ctsenha form{margin-top:14px}
+.asw{display:flex;flex-direction:column;gap:16px;max-width:860px}
+.ass-topo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px}
+.ass-topo .ic{font-size:38px;color:var(--gold)}
+.ass-topo .tx{flex:1;min-width:220px}.ass-topo .tx small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.ass-topo .tx h2{margin:2px 0 4px;font-size:24px}.ass-topo .tx p{margin:0;color:var(--muted);font-size:14px}
+.ass-topo.on{border-color:rgba(60,200,120,.5)}.ass-topo.on .ic{color:var(--green)}
+.ass-preco{display:flex;align-items:baseline;gap:8px}.ass-preco b{font-size:34px;color:#f5c451}.ass-preco span{color:var(--muted);font-size:14px}
+.planos{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:stretch}
+@media(max-width:800px){.planos{grid-template-columns:1fr}}
+.pl{position:relative;display:flex;flex-direction:column;gap:14px;padding:24px}
+.plh b{font-size:18px;display:block}.plh .plp{display:block;font-size:40px;font-weight:800;line-height:1.1;margin:6px 0 2px}.plh .plp em{font-style:normal;font-size:18px;font-weight:600;color:var(--muted);margin-right:3px}
+.plh small{color:var(--muted);font-size:13px}
+.plu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.plu li{display:flex;gap:10px;align-items:flex-start}.plu li>i{color:var(--green);flex:none;margin-top:2px;font-size:18px}
+.plu.vl li>i{color:var(--gold);font-size:22px}.plu.vl b{display:block;font-size:15px}.plu.vl span{color:var(--muted);font-size:13px;line-height:1.4}
+.pl.prem{border:2px solid var(--pri);background:linear-gradient(160deg,#2c1a6e,#170d38);box-shadow:0 0 40px rgba(124,58,237,.25)}
+.pl.prem .plp{color:#f5c451}
+.plsel{position:absolute;top:-12px;left:24px;background:linear-gradient(90deg,#f5c451,#e8a317);color:#2a1a00;font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em}
+.tudo{margin:0;color:var(--pri2);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.plseu{margin-top:auto;text-align:center;padding:10px;border-radius:12px;background:#22174d;color:var(--muted);font-size:14px;font-weight:600}
+.plseu.on{background:rgba(60,200,120,.15);color:var(--green)}
+.pl .btn{margin-top:auto;font-size:17px;padding:16px}
+.prog{padding:20px 22px 12px;margin-bottom:16px}
+.prog .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.prog .ph small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}.prog .ph b{font-size:18px}
+.prog .pt{color:var(--muted);font-size:14px}.prog .pt b{color:#f5c451;font-size:14px}
+.pbar{position:relative;height:14px;border-radius:99px;background:#1b1240;border:1px solid var(--line);margin:0 26px}
+.pfill{height:100%;border-radius:99px;background:linear-gradient(90deg,#7c3aed,#a78bfa 55%,#f5c451);box-shadow:0 0 16px rgba(124,58,237,.5);transition:width .8s}
+.peu{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #7c3aed;transform:translate(-50%,-50%);box-shadow:0 0 14px rgba(167,139,250,.9)}
+.pmarcos{position:relative;height:84px;margin:6px 26px 0}
+.pm{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.55}
+.pm.ok{opacity:1}.pm img{width:48px;height:48px;object-fit:contain}.pm b{font-size:12px;white-space:nowrap}
+@media(max-width:800px){.prog{padding:16px 14px 8px}.pbar,.pmarcos{margin:0 18px}.pm img{width:34px;height:34px}.pm b{font-size:10.5px}.pmarcos{height:70px}}
+.bslots{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap}
+.bs{display:flex;align-items:center;gap:10px;background:#0f0826;border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;cursor:pointer}
+.bs.ativo{border-color:var(--pri2);box-shadow:0 0 0 1px var(--pri2)}
+.bs img,.bs .qm{width:46px;height:46px;border-radius:50%;border:2px solid var(--pri2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:20px}
+.bs.ini img,.bs.ini .qm{border-color:var(--red)}.bs .qm{border-style:dashed}
+.bs small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em}.bs b{font-size:14px}
+.binis{display:flex;gap:8px;flex-wrap:wrap;flex:1}.binis .bs{padding:6px 12px 6px 6px;flex:0 1 auto}.binis .bs .ti-x{color:var(--muted);font-size:14px}
+.bs.ini:not(.cheio){opacity:.7}
+.bres h4{margin:18px 0 8px;font-size:14px;color:var(--pri2);display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.05em}
+.bresumo b{font-size:16px;display:block;margin-bottom:8px}.bresumo small{display:block;margin-top:6px;font-size:12.5px}
+.bdano{height:10px;border-radius:99px;background:#f5c451;overflow:hidden}.bdano i{display:block;height:100%;background:#a78bfa}
+.bit{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #20144a}
+.bit>img{width:46px;height:46px;border-radius:10px;border:1px solid #6b5320;flex:none;background:#0f0826}
+.bit b{display:block;font-size:15px}.bit b small{display:inline;color:#f5c451;font-weight:600;margin-left:6px;font-size:12px}.bit span{color:var(--muted);font-size:13.5px;line-height:1.4}
+.bit .bn{width:22px;height:22px;border-radius:50%;background:#2a1a5e;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:12px}
+.bavis{margin:16px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+@media(max-width:800px){.binis{flex:1 1 100%}.bs b{font-size:13px}}
+.dica{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.dica>i{font-size:30px;color:var(--gold)}.dica>div{flex:1;min-width:200px}.dica b{display:block;font-size:16px}.dica span{color:var(--muted);font-size:14px}
+.valor{display:flex;gap:16px;align-items:center}.valor>i{font-size:34px;color:var(--gold);flex:none}.valor b:first-child{font-size:16px}.valor p{margin:4px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}.valor p b{color:#f5c451}
+.ass-tab{width:100%;border-collapse:collapse;font-size:14px}
+.ass-tab th{text-align:center;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:6px 10px}
+.ass-tab td{padding:10px;border-bottom:1px solid #20144a}.ass-tab td:not(:first-child){text-align:center;width:90px}
+.ass-tab .s{color:var(--green)}.ass-tab .n{color:#5a4e86}
+.ass-hist{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #20144a;font-size:14px}
+.ass-hist small{color:var(--muted)}
+.pill.ok{background:rgba(60,200,120,.15);color:var(--green)}.pill.pend{background:rgba(245,196,81,.15);color:#f5c451}
+footer{margin-top:auto;padding-top:28px;color:#7d71a8;font-size:10.5px;line-height:1.5}
+.bloq{position:relative}
+.bloq .conteudo{filter:blur(7px);user-select:none;pointer-events:none}
+.trava{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:rgba(11,7,25,.45);border-radius:18px;z-index:5}
+.trava i{font-size:34px;color:var(--gold)}.trava b{font-size:18px}.trava span{color:var(--muted);font-size:14px;max-width:380px}
+.chat{position:relative}
+.chat.fosco .msgs,.chat.fosco .sug,.chat.fosco form.env{filter:blur(6px);pointer-events:none;user-select:none}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 18px}
+.cmp ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.7}
+.cmp .p{border-color:var(--pri)}
+.bloq.mini .trava{flex-direction:row;gap:12px;padding:8px 12px;border-radius:12px;background:rgba(11,7,25,.55)}
+.bloq.mini .trava i{font-size:20px}
+.chk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #20144a;font-size:14px}
+.chk .ct{flex:1}
+.dts{display:flex;align-items:center;gap:4px}
+.dt{display:inline-block;width:14px;height:14px;border-radius:4px}
+.dt.ok{background:var(--green)}.dt.no{background:var(--red)}.dt.na{background:#3a2d6b}
+.sepd{display:inline-block;width:2px;height:22px;background:var(--pri2);margin:0 4px;border-radius:2px}
+.resu{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:12px 0}
+.resu b{color:var(--text)}
+.chkl{display:grid;grid-template-columns:minmax(0,1fr) auto 150px;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid #20144a;font-size:15px}
+.pc{display:flex;gap:16px;justify-content:flex-end}.pc span{display:block;font-size:12px;color:var(--muted);text-align:center}.pc b{display:block;font-size:16px;color:var(--text)}
+.resu2{color:var(--muted);font-size:14px;margin:0 0 6px}.resu2 b{color:var(--text)}
+.legenda{color:var(--muted);font-size:12.5px;margin:14px 0 6px}.legenda .dt{vertical-align:-2px;margin-left:8px}
+.ver{color:var(--pri2);font-weight:600;cursor:pointer;font-size:13.5px}
+.ver:hover{text-decoration:underline}
+.muc{display:grid;grid-template-columns:1fr 1fr 150px auto;gap:12px;align-items:end}
+select{width:100%;background:#0f0826;border:1px solid var(--line);color:var(--text);border-radius:11px;padding:12px 14px;font:inherit}
+.mug{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.vsb{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.vsb .lado{text-align:center}.vsb .lado img{width:84px;height:84px;border-radius:50%;border:3px solid var(--pri2);display:block;margin:0 auto 6px}
+.vsb .lado.ini img{border-color:var(--red)}.vsb .lado small{color:var(--muted);font-size:12px;display:block}.vsb .lado b{font-size:16px}
+.dif{display:inline-block;padding:5px 12px;border-radius:99px;font-size:13px;border:1px solid var(--line)}
+.dif.facil{color:var(--green);border-color:var(--green)}.dif.dificil{color:var(--red);border-color:var(--red)}
+.aviso{color:#7d71a8;font-size:12px;margin:14px 0 0}
+.rotas{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.rota{display:flex;align-items:center;gap:8px;background:#0f0826;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:8px 16px 8px 10px;cursor:pointer;font-size:14px;width:auto}
+.rota img{width:32px;height:32px}
+.rota.on{border-color:var(--pri2);color:var(--text);background:#2a1670}
+.slots{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.slot{display:flex;align-items:center;gap:12px;background:#0f0826;border:1px solid var(--line);border-radius:14px;padding:10px 22px 10px 10px;cursor:pointer;min-width:230px}
+.slot.ativo{border-color:var(--pri2);box-shadow:0 0 0 1px var(--pri2)}
+.slot img,.slot .qm{width:56px;height:56px;border-radius:50%;border:2px solid var(--pri2);display:block}
+.slot.ini img,.slot.ini .qm{border-color:var(--red)}
+.slot .qm{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:24px;border-style:dashed}
+.slot small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em}.slot b{font-size:17px}
+.vsx{color:var(--muted);font-weight:700}
+.lock{width:auto;margin-left:auto;padding:15px 40px;letter-spacing:.16em;background:linear-gradient(135deg,#e2c277,#a67c2e);color:#1a1038}
+.lock:hover{filter:brightness(1.1)}.lock:disabled{opacity:.35}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 14px;font-size:13px;cursor:pointer;width:auto}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.filtros input{width:250px;margin-left:auto}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px;max-height:540px;overflow-y:auto;padding:4px}
+.tile{text-align:center;cursor:pointer;padding:6px 2px;border-radius:12px;border:2px solid transparent}
+.tile img{width:64px;height:64px;border-radius:10px;border:1px solid var(--line);display:block;margin:0 auto 5px;background:#0f0826}
+.tile span{font-size:12px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile:hover{background:#20144a}.tile.sel{border-color:var(--green);background:#13302c}
+.fav{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}.fav small{color:var(--muted)}
+.fav img{width:44px;height:44px;border-radius:50%;cursor:pointer;border:2px solid var(--line)}.fav img:hover{border-color:var(--pri2)}
+.rkl{display:flex;align-items:center;gap:14px;padding:8px 0}
+.rkl small{display:block;color:var(--muted);font-size:11px;letter-spacing:.1em}
+.rkl b{display:block;font-size:22px}.rkl span{color:var(--muted);font-size:13.5px}
+.rkb{width:70px;height:70px;object-fit:contain;flex:none}
+.rkb.vz{display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--muted)}
+.bannerp{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:50% 50%;border-radius:18px;border:1px solid var(--line);margin-bottom:16px}
+.alerta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-radius:14px;margin-bottom:16px;background:linear-gradient(135deg,#3a2a0c,#1d1438);border:1px solid #b88a2e;font-size:15px}
+.alerta b{display:block}.alerta span{color:var(--muted);font-size:13.5px}
+.fococ{border-color:#b88a2e;background:linear-gradient(145deg,#2a2010,#170d38);margin-bottom:14px}
+.fococ .fh{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.fococ .fh img{width:58px;height:58px;border-radius:50%;border:3px solid #e2c277}
+.fococ .fh small{color:var(--muted);display:block;font-size:12px;letter-spacing:.08em}
+.fococ .fh b{font-size:19px}
+.como{margin:4px 0 12px 29px}
+.como summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;padding:9px 18px;border-radius:99px;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(124,58,237,.35);user-select:none}
+.como summary::-webkit-details-marker{display:none}
+.como summary::after{content:"▾";font-size:12px}
+.como[open] summary::after{content:"▴"}
+.como summary:hover{filter:brightness(1.15)}
+.como[open] summary{background:#2a1670;box-shadow:none;border:1px solid var(--pri)}
+.ctt{display:flex;align-items:center;gap:12px}
+.ctt .ic{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#3a2a0c,#241806);border:1px solid #6b5320;display:flex;align-items:center;justify-content:center;flex:none}
+.ctt .ic i{font-size:22px;color:var(--gold)}
+.ctt b{font-size:16.5px;font-weight:600;line-height:1.3}
+.filah{text-align:center;margin:6px 0 18px}
+.filah h1{margin:0;font-size:30px}.filah span{color:var(--muted);font-size:16px}
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile3{background:linear-gradient(145deg,#2a1670,#170d38);border:1px solid var(--pri);border-radius:20px;padding:28px 20px;text-align:center}
+.tile3>i{font-size:58px;color:var(--gold);display:block}
+.tile3>.gi{width:76px;height:76px;border-radius:16px;border:2px solid #b88a2e;display:block;margin:0 auto;box-shadow:0 0 22px rgba(226,194,119,.28)}
+.ctt .ic img{width:30px;height:30px;border-radius:8px;display:block}
+.tile3 h2{font-size:26px;margin:14px 0 8px;line-height:1.15}
+.tile3 p{color:var(--muted);font-size:17px;margin:0 0 16px}
+.btn.gigante{width:100%;padding:24px;font-size:24px;margin-top:20px;letter-spacing:.03em;background:linear-gradient(135deg,#e2c277,#a67c2e);color:#1a1038}
+.btn.gigante:hover{filter:brightness(1.1)}
+.filal{display:flex;gap:28px;justify-content:center;margin:18px 0 0}
+.rapido{display:grid;gap:14px}
+.rapido .rl{display:flex;align-items:center;gap:16px;font-size:19px;line-height:1.4}
+.rapido .rl>i{font-size:34px;color:var(--gold);flex:none}
+.rapido .rl small{display:block;color:var(--muted);font-size:12px;letter-spacing:.12em;margin-bottom:2px}
+.rapido .rl.cuid>i{color:var(--red)}
+.toast.ok{background:#0e3326;border-color:var(--green)}
+@media(max-width:1100px){.tiles3{grid-template-columns:1fr!important}}
+.como ol{margin:8px 0;padding-left:20px;font-size:14px;line-height:1.6}
+.como li{margin-bottom:6px}
+.treino{background:#150d30;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--muted)}
+.treino b{color:var(--text)}
+.chkw{border-bottom:1px solid #20144a}.chkw .chkl{border-bottom:0}
+.chkw .como{margin:2px 0 16px 52px}
+.fres{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:14px}
+.ring{position:absolute;right:16px;top:14px;width:60px;height:60px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#2a1f55 0);display:flex;align-items:center;justify-content:center}
+.ring span{width:46px;height:46px;border-radius:50%;background:#1a1038;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.stats .stat:nth-child(2){border-top:3px solid var(--red)}.stats .stat:nth-child(2) i.big{color:var(--red)}
+.stats .stat:nth-child(3){border-top:3px solid var(--pri2)}.stats .stat:nth-child(3) i.big{color:var(--pri2)}
+.stats .stat:nth-child(4){border-top:3px solid #4aa3ff}.stats .stat:nth-child(4) i.big{color:#4aa3ff}
+@media(max-width:1100px){.muc{grid-template-columns:1fr 1fr}.mug{grid-template-columns:1fr}}
+.emblema{display:flex;align-items:center;gap:14px}
+.eb{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 0 22px var(--tier,#7c3aed))}
+.eb.vazio{display:flex;align-items:center;justify-content:center;font-size:56px;color:var(--muted);width:100px;height:100px}
+.et b{display:block;font-size:24px}.et span{color:var(--muted);font-size:15px}
+.barra{display:flex;align-items:center;gap:18px;padding:14px 22px;margin-bottom:14px;border-color:color-mix(in srgb,var(--tier,#2f2060) 55%,#2f2060)}
+.bl{text-align:center;width:96px;flex:none}
+.bl img{width:70px;height:70px;object-fit:contain;display:block;margin:0 auto}
+.bl small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.bm{flex:1;min-width:0}
+.bt{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;margin-bottom:8px}.bt span{color:var(--muted)}
+.trilho{height:13px;border-radius:99px;background:#0f0826;overflow:hidden;border:1px solid var(--line)}
+.enche{height:100%;background:linear-gradient(90deg,rgba(255,255,255,.18),var(--tier,#a07bff));border-radius:99px;transition:width .6s;box-shadow:0 0 14px var(--tier,#a07bff)}
+.cta2{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,#2a1670,#1a1038);border:1px solid var(--pri)}
+.cta2 b{display:block;font-size:15px}.cta2 span{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.sv{color:var(--accent,#a78bfa);font-size:22px;transition:transform .2s;animation:sobe-desce 1.2s ease-in-out infinite}
+.pj.aberto .sv{transform:rotate(180deg);animation:none}
+@keyframes sobe-desce{0%,100%{transform:translateY(-3px);opacity:.6}50%{transform:translateY(4px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.sv{animation:none}}
+.pj.aberto .jogo{margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.det{display:none;margin:0 0 8px;padding:14px 18px 16px;border-radius:0 0 12px 12px;background:#150d30;border:1px solid var(--line);border-top:0}
+.pj.aberto .det{display:block}
+.cta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.pg{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px}
+.pe{display:flex;flex-direction:column;gap:14px}
+.sub{color:var(--muted);font-size:13.5px;margin-top:4px}
+.crow{display:grid;grid-template-columns:40px 1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #20144a;font-size:13px}
+.crow img{width:38px;height:38px;border-radius:50%}
+.crow b{display:block;font-size:14px}.crow span{color:var(--muted);font-size:12px}
+.crow .cw,.crow .ck{text-align:right}
+.fl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fl .ab{border:1px solid rgba(160,120,255,.35);background:rgba(120,80,220,.12);color:var(--text);padding:7px 14px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.fl .ab.on{background:linear-gradient(135deg,#7a3cf0,#5b2fd0);border-color:transparent;font-weight:600}
+.fl .atu{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12.5px}
+.fl .atu button{display:flex;align-items:center;gap:6px;border:1px solid rgba(46,229,157,.45);background:rgba(46,229,157,.1);color:var(--green);padding:7px 14px;border-radius:999px;font-size:13.5px;cursor:pointer;font-family:inherit}
+.fl .atu button:disabled{opacity:.6;cursor:default}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tm .lado{padding:8px;border-radius:10px;background:rgba(255,255,255,.04)}
+.tm .lado>b{display:block;font-size:12px;margin-bottom:6px}
+.tm .lado.az>b{color:#6aa8ff}.tm .lado.vm>b{color:#ff7a8e}
+.tm .c{display:flex;align-items:center;gap:8px;padding:2px 0;font-size:13px}
+.tm .c img{width:26px;height:26px;border-radius:50%}
+.tm .c.eu{font-weight:700;color:var(--text)}.tm .c.eu img{outline:2px solid #f5c451}
+.vazio{padding:18px;text-align:center;color:var(--muted)}
+.jogo{display:grid;grid-template-columns:96px 58px 108px 104px 50px minmax(0,1fr) 22px;cursor:pointer;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;margin-bottom:8px;border-left:5px solid}
+.jogo.w{background:rgba(46,229,157,.07);border-color:var(--green)}
+.jogo.l{background:rgba(255,92,122,.07);border-color:var(--red)}
+.jogo .r b{display:block}
+.jogo span,.jogo small{display:block;color:var(--muted);font-size:12px}
+.jogo .ch img{width:46px;height:46px;border-radius:50%;display:block}
+.jogo .vs img{width:34px;height:34px;border-radius:50%;display:block}
+.jogo .kk b,.jogo .cs b{font-size:15px;display:block;color:var(--text)}
+.jogo .it{display:flex;gap:3px;justify-content:flex-end;flex-wrap:wrap}
+.jogo .it img,.jogo .it .vz{width:28px;height:28px;border-radius:6px;background:#0f0826;display:block}
+@media(max-width:1250px){.pg{grid-template-columns:1fr}}
+@media(max-width:1100px){.stats{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+.credito-riot{position:fixed;right:18px;bottom:14px;z-index:30;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(16,10,38,.82);border:1px solid var(--line);backdrop-filter:blur(6px);font-size:12px;color:var(--muted);pointer-events:none;letter-spacing:.2px}
+.credito-riot i{font-size:16px;color:var(--gold)}
+.credito-riot b{color:var(--text);font-weight:700}
+@media(max-width:800px){
+ .placa{grid-template-columns:1fr;text-align:center}.placa img{max-width:230px;margin:0 auto}.placa .tot{justify-content:center}.esc{grid-template-columns:1fr 1fr}.deg .emb{width:64px;height:64px}.deg .rp{font-size:24px}
+ .credito-riot{display:none}
+ #app{grid-template-columns:1fr}
+ aside{position:fixed;top:auto;bottom:0;left:0;right:0;box-sizing:border-box;height:calc(68px + env(safe-area-inset-bottom));z-index:40;flex-direction:row;align-items:flex-start;padding:6px 6px env(safe-area-inset-bottom);gap:2px;border-right:0;border-top:1px solid var(--line);overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;-webkit-text-size-adjust:100%;transform:translateZ(0)}
+ aside .logoimg,aside .planobox,.nav:disabled{display:none}
+ .nav{flex:0 0 68px;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;font-size:11px;text-align:center;border-radius:10px;width:auto;line-height:1.15;white-space:nowrap}
+ aside{scroll-snap-type:x proximity;scrollbar-width:none}aside::-webkit-scrollbar{display:none}.nav{scroll-snap-align:center}
+ .nav i{font-size:21px}
+ main{padding:14px 16px calc(92px + env(safe-area-inset-bottom))}
+ .nav{height:54px;box-sizing:border-box}
+ .stats{grid-template-columns:1fr 1fr}.evo{grid-template-columns:1fr}
+ .jogo{grid-template-columns:78px 50px 1fr 26px;align-items:center}
+ .jogo .cs,.jogo .vs,.jogo .it{display:none}
+ .jogo .sv{justify-self:end}
+ .tm{grid-template-columns:1fr}
+ .menu{position:fixed;left:12px;right:12px;top:64px;width:auto}
+ .fl .atu{margin-left:0;width:100%}
+ .pg{grid-template-columns:1fr}
+ .bottom{flex-direction:column;align-items:stretch;gap:14px}.bottom>div:last-child{justify-content:space-between;flex-wrap:wrap}.bottom .btn{flex:1}
+ .bottom .l{align-items:flex-start;gap:12px}.bottom .t{font-size:15px}.bottom .d{font-size:13px}
+ .chkl{grid-template-columns:1fr;gap:10px;padding:14px 0}
+ .chkl .dts{flex-wrap:wrap}.chkl .pc{justify-content:flex-start;gap:22px}.chkl .pc span{text-align:left}
+ .chkw .como{margin-left:0}
+ .ctt b{font-size:15px}
+ .slots{flex-direction:column;align-items:stretch;gap:10px}.slot{min-width:0;width:100%}.vsx{text-align:center}.lock{width:100%;margin-left:0}
+ .muc{grid-template-columns:1fr}
+ .cta2,.cta{flex-direction:column;align-items:stretch}
+ .head{flex-direction:column;align-items:flex-start;gap:12px;padding:16px}
+ .head .who{width:100%;gap:12px}.head .who img{width:56px;height:56px;flex:none}
+ .head h1{font-size:21px;overflow-wrap:anywhere}.head p{font-size:13.5px}
+ .emblema{gap:10px}.eb{width:64px;height:64px}.et b{font-size:19px}.et span{font-size:14px}
+ .barra{flex-wrap:wrap;justify-content:space-between;gap:10px 8px;padding:14px}
+ .bl{width:84px}.bl img{width:54px;height:54px}.bl small{font-size:11.5px}
+ .bm{order:3;flex:1 1 100%}.bt{flex-wrap:wrap;gap:2px 10px}
+ .esc{gap:12px}
+ .stats{gap:10px}.stat{padding:14px}
+ .stat small{display:block;font-size:13px;line-height:1.25;padding-right:30px;min-height:32px}
+ .stat i.big{font-size:20px;right:12px;top:12px}
+ .stat b{font-size:28px;margin-top:8px}
+ .stat .ring{width:42px;height:42px;right:10px;top:10px}.stat .ring span{width:32px;height:32px;font-size:10px}
+ .stat:has(.ring) small{padding-right:50px}
+}
+
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','938527535303791');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=938527535303791&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel -->
+<!-- UTMs: guarda os parâmetros do anúncio e repassa nos links -->
+<script>
+(function(){
+  var K=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','fbclid','gclid','ttclid'];
+  var S='nexofy_utm',TTL=2592000000;
+  function save(o){
+    try{localStorage.setItem(S,JSON.stringify({t:Date.now(),v:o}))}catch(e){}
+    try{document.cookie=S+'='+encodeURIComponent(JSON.stringify(o))+';path=/;max-age=2592000;SameSite=Lax'}catch(e){}
+  }
+  function read(){
+    try{var r=JSON.parse(localStorage.getItem(S)||'null');if(r&&r.v&&Date.now()-r.t<TTL)return r.v}catch(e){}
+    var m=document.cookie.match('(?:^|; )'+S+'=([^;]*)');
+    if(m){try{return JSON.parse(decodeURIComponent(m[1]))}catch(e){}}
+    return {};
+  }
+  function fromUrl(){
+    var q=new URLSearchParams(location.search),o={};
+    K.forEach(function(k){var v=q.get(k);if(v)o[k]=v});
+    return o;
+  }
+  var incoming=fromUrl();
+  var data=Object.keys(incoming).length?incoming:read();
+  if(Object.keys(incoming).length)save(incoming);
+  window.nexofyUtm=data;
+  if(!Object.keys(data).length)return;
+  function link(a){
+    var h=a.getAttribute('href');
+    if(!h||/^(#|mailto:|tel:|javascript:)/i.test(h))return;
+    var u;try{u=new URL(h,location.href)}catch(e){return}
+    if(u.protocol!=='http:'&&u.protocol!=='https:')return;
+    var changed=false;
+    K.forEach(function(k){if(data[k]&&!u.searchParams.get(k)){u.searchParams.set(k,data[k]);changed=true}});
+    if(changed)a.setAttribute('href',u.toString());
+  }
+  function form(f){
+    if(f.getAttribute('data-nexofy'))return;
+    f.setAttribute('data-nexofy','1');
+    K.forEach(function(k){
+      if(!data[k]||f.querySelector('[name="'+k+'"]'))return;
+      var i=document.createElement('input');i.type='hidden';i.name=k;i.value=data[k];f.appendChild(i);
+    });
+  }
+  function apply(){
+    var a=document.getElementsByTagName('a');for(var i=0;i<a.length;i++)link(a[i]);
+    var f=document.getElementsByTagName('form');for(var j=0;j<f.length;j++)form(f[j]);
+  }
+  apply();
+  document.addEventListener('DOMContentLoaded',apply);
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    while(t&&t.tagName!=='A')t=t.parentElement;
+    if(t)link(t);
+  },true);
+  if(window.MutationObserver)new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+</head>
+<body>
+
+<div id="auth" hidden>
+  <div class="authbox">
+    <img class="logoimg" src="/static/logo.png" alt="Couch GG">
+    <div class="card">
+      <div class="tabs"><button id="tLogin" class="on" type="button">Entrar</button><button id="tCad" type="button">Criar conta</button></div>
+
+      <form id="fLogin">
+        <label class="c" for="lId">Riot ID</label><input type="text" id="lId" placeholder="NomeDeInvocador#BR1" autocomplete="username">
+        <label class="c" for="lSenha">Senha</label><input type="password" id="lSenha" autocomplete="current-password">
+        <p class="nota"></p>
+        <button class="btn" id="bLogin">Entrar</button>
+        <p class="nota" style="text-align:center;margin-bottom:0"><a href="#" id="aEsqueci" style="color:var(--pri2)">Esqueci minha senha</a></p>
+      </form>
+
+      <form id="fRec" hidden>
+        <p style="margin:0 0 6px;font-weight:600">Criar uma nova senha</p>
+        <label class="c" for="rId">Seu Riot ID</label><input type="text" id="rId" placeholder="NomeDeInvocador#BR1" autocomplete="username">
+        <label class="c" for="rSenha">Nova senha</label><input type="password" id="rSenha" autocomplete="new-password">
+        <label class="c" for="rSenha2">Repita a nova senha</label><input type="password" id="rSenha2" autocomplete="new-password">
+        <p class="nota">Para provar que a conta é sua, você vai trocar o ícone de invocador, igual no cadastro. Nunca pedimos a senha da Riot.</p>
+        <button class="btn" id="bRec">Continuar</button>
+        <button class="btn ghost" id="bRecVoltar" type="button" style="margin-top:8px">Voltar</button>
+      </form>
+
+      <div id="recVerif" hidden>
+        <p style="margin:0 0 6px;font-weight:600">Confirme que a conta é sua</p>
+        <div class="iconebox"><img id="rIcone" alt="Ícone de invocador"><div class="nota" style="margin:0">Este é o seu ícone agora. No cliente do LoL, troque por qualquer outro ícone que você tenha e clique em Verificar. Depois você pode voltar ao ícone que quiser.</div></div>
+        <p class="nota" id="rPular" hidden>Modo de teste: a verificação do ícone está desligada.</p>
+        <button class="btn" id="bRecVerif" type="button">Verificar e salvar a nova senha</button>
+        <button class="btn ghost" id="bRecCancel" type="button" style="margin-top:8px">Cancelar</button>
+      </div>
+
+      <form id="fCad" hidden>
+        <label class="c" for="cId">Seu Riot ID</label><input type="text" id="cId" placeholder="NomeDeInvocador#BR1" autocomplete="off">
+        <label class="c" for="cSenha">Crie uma senha</label><input type="password" id="cSenha" autocomplete="new-password">
+        <label class="c" for="cSenha2">Repita a senha</label><input type="password" id="cSenha2" autocomplete="new-password">
+        <label class="c" for="cConvite">Código de convite</label><input type="text" id="cConvite" autocomplete="off" placeholder="Se você recebeu um código, digite aqui">
+        <p class="nota"><i class="ti ti-shield-check" style="color:var(--green)"></i> Nunca pedimos a senha da sua conta da Riot. Usamos só dados públicos das suas partidas.<br>O Riot ID não pode ser alterado depois do cadastro, e você só vê os dados da sua própria conta. Para usar outra conta, é preciso o plano pago.</p>
+        <button class="btn" id="bCad">Continuar</button>
+      </form>
+
+      <div id="verif" hidden>
+        <p style="margin:0 0 6px;font-weight:600">Confirme que a conta é sua</p>
+        <div class="iconebox"><img id="vIcone" alt="Ícone de invocador"><div class="nota" style="margin:0">Este é o seu ícone agora. No cliente do LoL, troque por qualquer outro ícone que você tenha e clique em Verificar. Depois do cadastro, você pode voltar ao ícone que quiser.</div></div>
+        <p class="nota" id="vPular" hidden>Modo de teste: a verificação do ícone está desligada.</p>
+        <button class="btn" id="bVerif" type="button">Verificar e criar conta</button>
+        <button class="btn ghost" id="bVoltar" type="button" style="margin-top:8px">Voltar</button>
+      </div>
+
+      <div class="msg" id="authMsg" hidden></div>
+    </div>
+    <p style="font-size:10.5px;line-height:1.5;color:#7d71a8;text-align:center;margin:0">Este produto não é endossado pela Riot Games e não reflete as opiniões de ninguém oficialmente envolvido na produção ou gestão das propriedades da Riot Games. Riot Games e todas as propriedades associadas são marcas comerciais ou marcas registradas da Riot Games, Inc.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+<div class="credito-riot" aria-hidden="true"><i class="ti ti-sword"></i><span>Dados de partidas pela <b>Riot Games API</b></span></div>
+  <aside>
+    <img class="logoimg" src="/static/logo.png" alt="Couch GG">
+    <button class="nav on" data-v="painel"><i class="ti ti-home"></i>Painel</button>
+    <button class="nav" data-v="fila"><i class="ti ti-bolt"></i>Fila</button>
+    <button class="nav" data-v="coach"><i class="ti ti-message-chatbot"></i>Coach</button>
+    <button class="nav" data-v="matchup"><i class="ti ti-swords"></i>Matchup</button>
+    <button class="nav" data-v="build"><i class="ti ti-hammer"></i>Build</button>
+    <button class="nav" data-v="checklist"><i class="ti ti-checklist"></i>Checklist</button>
+    <button class="nav" data-v="plano"><i class="ti ti-route"></i>Plano</button>
+    <button class="nav" data-v="premio"><i class="ti ti-trophy"></i>Prêmio</button>
+    <button class="nav" data-v="partidas"><i class="ti ti-history"></i>Minhas partidas</button>
+    <button class="nav" disabled><i class="ti ti-target-arrow"></i>Treino<small>em breve</small></button>
+    <button class="nav" data-v="assinatura"><i class="ti ti-crown"></i>Assinatura</button>
+    <button class="nav" data-v="conta"><i class="ti ti-user"></i>Conta</button>
+    <div class="planobox"><i class="ti ti-crown"></i><span id="planoNome">Plano básico</span><br><a id="verPremium">Ver premium →</a></div>
+  </aside>
+  <main>
+    <div class="topbar">
+      <div class="dd"><button type="button" class="ib" id="bSino" aria-label="Avisos"><i class="ti ti-bell"></i><span class="bd" id="sinoN" hidden></span></button><div class="menu" id="mSino" hidden></div></div>
+      <div class="dd"><button type="button" class="ib" id="bPerfil" aria-label="Meu perfil"><img class="av" id="avTop" alt="" hidden></button><div class="menu" id="mPerfil" hidden></div></div>
+    </div>
+
+    <section id="v-painel"><div class="carregando"><i class="ti ti-loader-2"></i>Lendo suas partidas. Isso leva uns 20 segundos...</div></section>
+
+    <section id="v-coach" hidden>
+      <div class="card chat">
+        <div class="trava" id="coachTrava" hidden><i class="ti ti-lock"></i><b>Coach premium</b><span>Converse com o coach sobre as suas partidas e peça a análise da última partida.</span><button class="btn inline" type="button" onclick="ir('assinatura')">Desbloquear premium</button></div>
+        <div class="msgs" id="msgs"></div>
+        <div class="sug" id="sug"></div>
+        <form class="env" id="env">
+          <input type="text" id="texto" placeholder="Pergunte ao coach..." autocomplete="off">
+          <button class="btn inline" id="bEnv">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="v-fila" hidden><div id="filaBox"></div></section>
+
+    <section id="v-matchup" hidden><div id="muApp"></div></section>
+
+    <section id="v-build" hidden><div id="buildBox"></div></section>
+
+    <section id="v-checklist" hidden><div id="chkBox"></div></section>
+
+    <section id="v-plano" hidden><div id="planoBox"></div></section>
+    <section id="v-premio" hidden><div id="premioBox"></div></section>
+
+    <section id="v-partidas" hidden>
+      <div id="tabela"></div>
+    </section>
+
+    <section id="v-conta" hidden>
+      <div class="ctw">
+        <div class="card cthead">
+          <img class="cav" id="cAv" alt="" hidden>
+          <div class="cinfo"><span class="rot">Conta Riot</span><b id="cRiot"></b></div>
+          <span class="selo" id="cSelo">Básico</span>
+          <button class="btn inline" type="button" onclick="ir('assinatura')"><i class="ti ti-crown"></i> Plano e pagamento</button>
+        </div>
+        <div class="card ctlin">
+          <div><b>Outra conta de LoL</b><span>O Riot ID fica fixo depois do cadastro. Outra conta só no plano pago.</span></div>
+          <button class="btn inline ghost" id="bAddConta" type="button"><i class="ti ti-lock"></i> Adicionar · Pago</button>
+        </div>
+        <div class="msg" id="contaMsg" hidden></div>
+        <details class="card ctlin ctsenha">
+          <summary><div><b>Trocar senha</b><span>Use uma senha que você não usa em outros lugares.</span></div><i class="ti ti-chevron-down"></i></summary>
+        <form id="fTroca" style="max-width:380px">
+          <label class="c" for="tAtual">Senha atual</label><input type="password" id="tAtual" autocomplete="current-password">
+          <label class="c" for="tNova">Nova senha</label><input type="password" id="tNova" autocomplete="new-password">
+          <label class="c" for="tNova2">Repita a nova senha</label><input type="password" id="tNova2" autocomplete="new-password">
+          <button class="btn inline" style="margin-top:12px">Salvar nova senha</button>
+          <div class="msg" id="trocaMsg" hidden></div>
+        </form>
+        </details>
+        <button class="btn inline ghost" id="bSair" type="button" style="align-self:flex-start"><i class="ti ti-logout"></i> Sair da conta</button>
+      </div>
+    </section>
+
+    <section id="v-assinatura" hidden><div id="assBox"></div></section>
+
+    <footer>Este produto não é endossado pela Riot Games e não reflete as opiniões de ninguém oficialmente envolvido na produção ou gestão das propriedades da Riot Games. Riot Games e todas as propriedades associadas são marcas comerciais ou marcas registradas da Riot Games, Inc.</footer>
+  </main>
+</div>
+
+
+<div id="pgModal" class="pgfundo" hidden>
+  <div class="pgcaixa" role="dialog" aria-modal="true" aria-label="Assinar premium">
+    <button type="button" class="pgx" id="pgFechar" aria-label="Fechar"><i class="ti ti-x"></i></button>
+    <div id="pgForm">
+      <h3><i class="ti ti-crown" style="color:#f5c451"></i> Assinar o premium</h3>
+      <div class="pgvalor">
+        <b>Um coach por menos de R$ 1 por dia</b>
+        <p>Uma hora com um coach particular pode passar de <b>R$ 300</b>. Aqui você tem o Couch GG o mês inteiro por <b>R$ 27</b>: o valor de <b>uma hora de coach paga quase 11 meses</b>.</p>
+        <ul>
+          <li><i class="ti ti-check"></i>Plano de ação do seu elo até a Platina 1</li>
+          <li><i class="ti ti-check"></i>Coach por conversa, a qualquer hora, que conhece as suas partidas</li>
+          <li><i class="ti ti-check"></i>Análise com IA de qualquer partida sua</li>
+          <li><i class="ti ti-check"></i>Todos os pontos de atenção e até 5 metas por partida</li>
+        </ul>
+        <small>O premium dá o caminho e as ferramentas. O resultado depende de você treinar.</small>
+      </div>
+      <p class="sub" style="margin:0 0 12px"><b>R$ 27,00 por mês</b> · Pix aqui mesmo · libera na hora · cancele quando quiser.</p>
+      <label class="c" for="pgNome">Nome completo</label><input type="text" id="pgNome" autocomplete="name">
+      <label class="c" for="pgEmail">E-mail</label><input type="text" id="pgEmail" autocomplete="email" inputmode="email">
+      <label class="c" for="pgFone">Celular com DDD</label><input type="text" id="pgFone" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999">
+      <label class="c" for="pgCpf">CPF</label><input type="text" id="pgCpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off">
+      <p class="nota">Esses dados são exigidos pelo Pix e vão direto para a plataforma de pagamento. Não guardamos o seu CPF.</p>
+      <button type="button" class="btn" id="pgGerar"><i class="ti ti-qrcode"></i> Gerar QR Code Pix</button>
+      <div class="msg" id="pgMsg" hidden></div>
+    </div>
+    <div id="pgQr" hidden>
+      <h3><i class="ti ti-qrcode"></i> Pague com Pix</h3>
+      <p class="sub" style="margin:0 0 10px">Abra o app do seu banco, escolha Pix e aponte a câmera. Valor: <b id="pgValor"></b></p>
+      <div id="pgImg" class="pgimg"></div>
+      <button type="button" class="btn ghost" id="pgCopiar"><i class="ti ti-copy"></i> Copiar código Pix</button>
+      <p class="nota" id="pgEspera" style="text-align:center"><i class="ti ti-loader-2"></i> Aguardando o pagamento... a liberação é automática.</p>
+    </div>
+    <div id="pgOk" hidden style="text-align:center">
+      <h3><i class="ti ti-circle-check" style="color:var(--green)"></i> Premium liberado!</h3>
+      <p class="sub">Obrigado! Tudo do premium já está disponível na sua conta.</p>
+      <button type="button" class="btn" id="pgConcluir">Começar</button>
+    </div>
+  </div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var ver="16.23.1", idmap={}, sid=null, D=null, historico=[], tokenCad=null, chatIniciado=false;
+
+fetch("https://ddragon.leagueoflegends.com/api/versions.json").then(function(r){return r.json()}).then(function(v){ver=v[0];return fetch("https://ddragon.leagueoflegends.com/cdn/"+ver+"/data/pt_BR/champion.json")}).then(function(r){return r.json()}).then(function(d){Object.keys(d.data).forEach(function(k){idmap[k.toLowerCase()]=k;CH[k]=d.data[k].name;TAGS[k]=d.data[k].tags;nome2id[d.data[k].name.toLowerCase()]=k})}).catch(function(){});
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fm(s){return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>")}
+function n(x){return x===null||x===undefined?"n/d":String(x).replace(".",",")}
+function icone(nome){return "https://ddragon.leagueoflegends.com/cdn/"+ver+"/img/champion/"+encodeURIComponent(idmap[nome.toLowerCase()]||nome)+".png"}
+function api(path,body){
+  return fetch(path,{method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)})
+   .then(function(r){return r.json().then(function(j){return {ok:r.ok,status:r.status,j:j}})})
+   .catch(function(){return {ok:false,status:0,j:{erro:"Não consegui falar com o servidor local."}}});
+}
+function msg(el,txt,ok){el.textContent=txt;el.className="msg"+(ok?" ok":"");el.hidden=false}
+
+/* ---------- entrada ---------- */
+function mostrarAuth(){$("app").hidden=true;$("auth").hidden=false;sid=null;D=null;historico=[];chatIniciado=false;somTocado=false}
+function abaAuth(cad){
+  $("tLogin").classList.toggle("on",!cad);$("tCad").classList.toggle("on",cad);
+  $("fLogin").hidden=cad;$("fCad").hidden=!cad;$("verif").hidden=true;$("fRec").hidden=true;$("recVerif").hidden=true;$("authMsg").hidden=true;
+}
+$("tLogin").onclick=function(){abaAuth(false)};
+$("tCad").onclick=function(){abaAuth(true)};
+$("fLogin").addEventListener("submit",function(e){
+  e.preventDefault();somDestravar();$("authMsg").hidden=true;$("bLogin").disabled=true;
+  api("/api/login",{riotId:$("lId").value,senha:$("lSenha").value}).then(function(x){
+    $("bLogin").disabled=false;
+    if(!x.ok){msg($("authMsg"),x.j.erro||"Erro.");return}
+    $("lSenha").value="";entrar(true);
+  });
+});
+$("fCad").addEventListener("submit",function(e){
+  e.preventDefault();$("authMsg").hidden=true;
+  somDestravar();
+  if($("cSenha").value!==$("cSenha2").value){msg($("authMsg"),"As senhas não são iguais.");return}
+  $("bCad").disabled=true;
+  api("/api/cadastro/iniciar",{riotId:$("cId").value,senha:$("cSenha").value,convite:$("cConvite").value}).then(function(x){
+    $("bCad").disabled=false;
+    if(!x.ok){msg($("authMsg"),x.j.erro||"Erro.");return}
+    tokenCad=x.j.token;$("vIcone").src="https://ddragon.leagueoflegends.com/cdn/"+ver+"/img/profileicon/"+x.j.icone+".png";
+    $("vPular").hidden=!x.j.pular;$("fCad").hidden=true;$("verif").hidden=false;
+  });
+});
+$("bVerif").onclick=function(){
+  $("authMsg").hidden=true;$("bVerif").disabled=true;
+  api("/api/cadastro/verificar",{token:tokenCad}).then(function(x){
+    $("bVerif").disabled=false;
+    if(!x.ok){msg($("authMsg"),x.j.erro||"Erro.");return}
+    $("cSenha").value="";$("cSenha2").value="";entrar(true);
+  });
+};
+
+var tokenRec=null;
+$("aEsqueci").onclick=function(e){e.preventDefault();$("fLogin").hidden=true;$("fRec").hidden=false;$("authMsg").hidden=true;$("rId").value=$("lId").value};
+$("bRecVoltar").onclick=function(){abaAuth(false)};
+$("bRecCancel").onclick=function(){abaAuth(false)};
+$("fRec").addEventListener("submit",function(e){
+  e.preventDefault();$("authMsg").hidden=true;
+  if($("rSenha").value!==$("rSenha2").value){msg($("authMsg"),"As senhas não são iguais.");return}
+  $("bRec").disabled=true;
+  api("/api/senha/recuperar/iniciar",{riotId:$("rId").value,senha:$("rSenha").value}).then(function(x){
+    $("bRec").disabled=false;
+    if(!x.ok){msg($("authMsg"),x.j.erro||"Erro.");return}
+    tokenRec=x.j.token;$("rIcone").src="https://ddragon.leagueoflegends.com/cdn/"+ver+"/img/profileicon/"+x.j.icone+".png";
+    $("rPular").hidden=!x.j.pular;$("fRec").hidden=true;$("recVerif").hidden=false;
+  });
+});
+$("bRecVerif").onclick=function(){
+  $("authMsg").hidden=true;$("bRecVerif").disabled=true;
+  api("/api/senha/recuperar/verificar",{token:tokenRec}).then(function(x){
+    $("bRecVerif").disabled=false;
+    if(!x.ok){msg($("authMsg"),x.j.erro||"Erro.");return}
+    $("rSenha").value="";$("rSenha2").value="";entrar(true);
+  });
+};
+$("bVoltar").onclick=function(){$("verif").hidden=true;$("fCad").hidden=false;$("authMsg").hidden=true};
+
+/* ---------- app ---------- */
+var VISTAS=["painel","fila","coach","matchup","build","checklist","plano","premio","partidas","assinatura","conta"];
+var PRECISA_D=["fila","coach","matchup","checklist","partidas"];
+function vistaDoEndereco(){var h=(location.hash||"").replace("#","");return VISTAS.indexOf(h)>=0?h:"painel"}
+function ir(v,semHash){
+  /* guarda a página no endereço (#matchup): atualizar a página volta para a mesma aba */
+  if(!semHash&&vistaDoEndereco()!==v){try{history.pushState(null,"","#"+v)}catch(e){}}
+  ["painel","fila","coach","matchup","build","checklist","plano","premio","partidas","assinatura","conta"].forEach(function(x){$("v-"+x).hidden=(x!==v)});
+  document.querySelectorAll(".nav[data-v]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===v)});
+  var nb=document.querySelector('.nav[data-v="'+v+'"]'),as=document.querySelector("aside");if(nb&&as&&as.scrollWidth>as.clientWidth)try{as.scrollTo({left:nb.offsetLeft-(as.clientWidth-nb.offsetWidth)/2,behavior:"smooth"})}catch(e){}
+  if(v==="coach")iniciarChat();
+  if(v==="matchup")initMatchup();
+  if(v==="build")carregarBuild();
+  if(v==="fila")renderFila();
+  if(v==="plano")carregarPlano();
+  if(v==="premio")carregarPremio();
+  if(v==="assinatura")carregarAssinatura();
+  if(v==="conta")renderConta();
+}
+document.querySelectorAll(".nav[data-v]").forEach(function(b){b.onclick=function(){ir(b.getAttribute("data-v"))}});
+window.addEventListener("popstate",function(){if(!$("app").hidden)ir(vistaDoEndereco(),true)});
+$("verPremium").onclick=function(){ir("assinatura")};
+(function(){
+  var lg=document.querySelector("aside .logoimg"); if(!lg)return;
+  lg.title="Ir para o painel"; lg.setAttribute("role","button"); lg.tabIndex=0;
+  lg.onclick=function(){ir("painel")};
+  lg.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ir("painel")}};
+})();
+
+/* ---------- som de boas-vindas ---------- */
+var somUrl=null, somTocado=false, somEl=null;
+function somPreparar(){
+  if(somUrl||somPreparar.f)return; somPreparar.f=1;
+  fetch("/static/bemvindo.mp3").then(function(r){return r.blob()}).then(function(b){somUrl=URL.createObjectURL(b);if(somEl)somEl.src=somUrl}).catch(function(){somPreparar.f=0});
+}
+/* chamado no toque do botão Entrar: o celular só libera o som se ele for "aberto" dentro de um toque */
+function somDestravar(){
+  try{
+    somPreparar();
+    if(!somEl){somEl=new Audio();somEl.preload="auto";if(somUrl)somEl.src=somUrl}
+    if(!somEl.src)somEl.src="/static/bemvindo.mp3";
+    somEl.volume=0;
+    var p=somEl.play();
+    if(p&&p.then)p.then(function(){somEl.pause();somEl.currentTime=0}).catch(function(){});
+  }catch(e){}
+}
+function tocarBemVindo(){
+  if(somTocado)return; somTocado=true;
+  somPreparar();
+  var a=somEl||(somEl=new Audio());
+  if(!a.src)a.src=somUrl||"/static/bemvindo.mp3";
+  a.pause();a.currentTime=0;a.volume=.8;
+  var p=a.play();
+  if(p&&p.catch)p.catch(function(){
+    /* o navegador bloqueou o som sem toque: toca no primeiro toque em qualquer lugar */
+    var f=function(){document.removeEventListener("pointerdown",f,true);document.removeEventListener("keydown",f,true);a.volume=.8;a.currentTime=0;a.play().catch(function(){})};
+    document.addEventListener("pointerdown",f,true);document.addEventListener("keydown",f,true);
+  });
+}
+somPreparar();
+function entrar(comSom){
+  api("/api/eu").then(function(x){
+    if(!x.ok){mostrarAuth();return}
+    $("auth").hidden=true;$("app").hidden=false;EU=x.j;$("cRiot").textContent=x.j.riotId;
+    var pr=x.j.plano==="premium";$("planoNome").textContent=pr?"Plano premium":"Plano básico";$("verPremium").hidden=pr;
+    var ini=vistaDoEndereco();
+    if(ini==="painel"){ir("painel",true);carregarPainel()}
+    else if(PRECISA_D.indexOf(ini)>=0){ir("painel",true);carregarPainel(function(){muPronto=false;ir(ini,true)})}
+    else{ir(ini,true);carregarPainel()}
+    if(comSom)tocarBemVindo();   /* só no login de verdade; atualizar a página não toca de novo */
+  });
+}
+
+function carregarPainel(depois){
+  $("v-painel").innerHTML='<div class="carregando"><i class="ti ti-loader-2"></i>Lendo suas partidas. Isso leva uns 20 segundos...</div>';
+  api("/api/painel",{}).then(function(x){
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){$("v-painel").innerHTML='<div class="msg">'+esc(x.j.erro||"Erro.")+'</div><p><button class="btn inline" onclick="carregarPainel()">Tentar de novo</button></p>';return}
+    D=x.j;sid=D.sid;renderPainel();renderPartidas2();renderChecklist();renderFila();if(depois)depois();
+  });
+}
+
+var ORDEM=["IRON","BRONZE","SILVER","GOLD","PLATINUM","EMERALD","DIAMOND","MASTER","GRANDMASTER","CHALLENGER"];
+var NOME_PT={"IRON":"Ferro","BRONZE":"Bronze","SILVER":"Prata","GOLD":"Ouro","PLATINUM":"Platina","EMERALD":"Esmeralda","DIAMOND":"Diamante","MASTER":"Mestre","GRANDMASTER":"Grão-Mestre","CHALLENGER":"Desafiante"};
+var DIVS={"IV":4,"III":3,"II":2,"I":1};
+function emb(t){return "/static/emblemas/"+String(t).toLowerCase()+".png"}
+function emblemaTopo(){
+  var r=D.rank;
+  if(!r||!r.tier_id)return '<div class="emblema"><div class="eb vazio"><i class="ti ti-shield"></i></div><div class="et"><b>Sem ranque</b><span>Solo/Duo</span></div></div>';
+  return '<div class="emblema"><img class="eb" src="'+emb(r.tier_id)+'" alt="'+esc(r.tier)+'"><div class="et"><b style="color:'+(TIER_COR[r.tier]||"#fff")+'">'+esc(r.tier)+(DIVS[r.rank]?' '+esc(r.rank):'')+'</b><span>'+r.lp+' PDL</span></div></div>';
+}
+function barraElo(){
+  var r=D.rank; if(!r||!r.tier_id)return "";
+  var i=ORDEM.indexOf(r.tier_id);
+  if(i>=ORDEM.indexOf("MASTER")){
+    return '<div class="card barra"><div class="bl"><img src="'+emb(r.tier_id)+'" alt=""><small>'+esc(r.tier)+'</small></div><div class="bm"><div class="bt"><b>'+r.lp+' PDL</b><span>Elo mais alto: o PDL não tem teto de divisão</span></div><div class="trilho"><div class="enche" style="width:100%"></div></div></div></div>';
+  }
+  var d=DIVS[r.rank]||1, lp=Math.max(0,Math.min(100,r.lp));
+  var prox=d>1?(r.tier+" "+["","I","II","III","IV"][d-1]):(NOME_PT[ORDEM[i+1]]+" IV");
+  var proxId=d>1?r.tier_id:ORDEM[i+1];
+  return '<div class="card barra"><div class="bl"><img src="'+emb(r.tier_id)+'" alt=""><small>'+esc(r.tier)+' '+esc(r.rank)+'</small></div><div class="bm"><div class="bt"><b>'+lp+' / 100 PDL</b><span>faltam '+(100-lp)+' para '+esc(prox)+'</span></div><div class="trilho"><div class="enche" style="width:'+lp+'%"></div></div></div><div class="bl"><img src="'+emb(proxId)+'" alt=""><small>'+esc(prox)+'</small></div></div>';
+}
+function CTA(){
+  return '<div class="cta2"><div><b>Quer subir de elo e parar de repetir isso?</b><span>No premium você vê todos os pontos desta partida, recebe a análise da IA e um plano para as próximas.</span></div><button class="btn inline" type="button" onclick="ir(\'assinatura\')"><i class="ti ti-crown"></i> Desbloquear premium</button></div>';
+}
+function lista(itens,fn){
+  var lv=(D.livres===undefined?99:D.livres), a=itens.slice(0,lv).map(fn).join(""), b=itens.slice(lv);
+  if(!b.length)return a;
+  return a+'<div class="bloq mini"><div class="conteudo">'+b.map(fn).join("")+'</div><div class="trava"><i class="ti ti-lock"></i><span>Mais no premium</span><a class="ver" onclick="ir(\'assinatura\')">Ver o que inclui →</a></div></div>';
+}
+function analiseGratis(){
+  var box=$("resGratis");
+  if(!box){box=document.createElement("div");box.id="resGratis";$("v-painel").appendChild(box)}
+  box.innerHTML='<div class="card" style="margin-top:14px"><div class="carregando" style="padding:30px 0"><i class="ti ti-loader-2"></i>Lendo sua última partida minuto a minuto...</div></div>';
+  api("/api/ultima",{sid:sid}).then(function(x){
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){box.innerHTML='<div class="msg" style="margin-top:14px">'+esc(x.j.erro||"Erro.")+'</div>';return}
+    D.analise_gratis=false;
+    var b=$("bUlt"); if(b){b.textContent="Conhecer o premium";b.classList.add("ghost")}
+    box.innerHTML='<div class="card" style="margin-top:14px"><h3><i class="ti ti-sparkles"></i>Sua análise grátis</h3><div style="line-height:1.65;font-size:15px">'+fm(x.j.resposta)+'</div><div style="margin-top:14px"><button class="btn inline" type="button" onclick="adicionarFoco(\''+x.j.mid+'\')"><i class="ti ti-checklist"></i> Adicionar ao checklist</button></div><div class="cta"><span>Gostou? No premium você conversa com o coach sobre essa partida, vê o plano completo e analisa todas as partidas.</span><button class="btn inline" type="button" onclick="ir(\'assinatura\')">Conhecer o premium</button></div></div>';
+  });
+}
+var CH={}, TAGS={}, nome2id={}, muPronto=false, MU=null;
+var ROTA_KEY={"Top":"TOP","Jungle":"JUNGLE","Mid":"MIDDLE","Bot":"BOTTOM","Suporte":"UTILITY"};
+function idDe(txt){
+  var t=String(txt||"").trim().toLowerCase();
+  return nome2id[t]||idmap[t.replace(/[^a-z0-9]/g,"")]||null;
+}
+var LANE_CH=(function(){
+  var raw={
+   TOP:"Aatrox Ambessa Akali Camille Chogath Darius DrMundo Fiora Gangplank Garen Gnar Gragas Gwen Heimerdinger Illaoi Irelia Jax Jayce KSante Kayle Kennen Kled Malphite Maokai Mordekaiser Nasus Olaf Ornn Pantheon Poppy Quinn Renekton Riven Rumble Sett Shen Singed Sion Skarner Teemo Trundle Tryndamere Urgot Vayne Vladimir Volibear Warwick MonkeyKing Yasuo Yone Yorick Lissandra Cassiopeia Swain Rengar Udyr TahmKench Zac Galio Akshan Aurora Sylas Ryze Zaahen",
+   JUNGLE:"Amumu Belveth Briar Diana Ekko Elise Evelynn Fiddlesticks Gragas Graves Hecarim Ivern JarvanIV Jax Karthus Kayn Khazix Kindred LeeSin Lillia MasterYi Nidalee Nocturne Nunu Olaf Poppy Rammus RekSai Rengar Sejuani Shaco Shyvana Skarner Taliyah Talon Trundle Udyr Vi Viego Volibear Warwick MonkeyKing XinZhao Zac Maokai Zaahen Ambessa",
+   MIDDLE:"Ahri Akali Akshan Anivia Annie AurelionSol Aurora Azir Cassiopeia Corki Diana Ekko Fizz Galio Hwei Irelia Jayce Kassadin Katarina Kayle Leblanc Lissandra Lux Malzahar Mel Naafiri Neeko Orianna Qiyana Ryze Sylas Syndra Taliyah Talon TwistedFate Veigar Velkoz Vex Viktor Vladimir Xerath Yasuo Yone Zed Ziggs Zoe Swain Smolder Zilean Karma Heimerdinger Pantheon",
+   BOTTOM:"Aphelios Ashe Caitlyn Draven Ezreal Jhin Jinx Kaisa Kalista KogMaw Lucian MissFortune Nilah Samira Sivir Smolder Tristana Twitch Varus Vayne Xayah Zeri Yunara Corki Senna Seraphine Swain Ziggs",
+   UTILITY:"Alistar Bard Blitzcrank Brand Braum Janna Karma Leona Lulu Lux Milio Morgana Nami Nautilus Pyke Rakan Rell Renata Senna Seraphine Sona Soraka TahmKench Taric Thresh Velkoz Xerath Yuumi Zilean Zyra Swain Neeko Maokai Galio Hwei Poppy Shaco Mel Amumu Fiddlesticks Pantheon Heimerdinger Malphite Annie Ashe"
+  }, o={}, todos={};
+  Object.keys(raw).forEach(function(l){o[l]={};raw[l].split(" ").forEach(function(k){o[l][k]=1;todos[k]=1})});
+  o._todos=todos; return o;
+})();
+/* campeão novo que ainda não está na lista aparece em todas as rotas */
+function daRota(k,rota){return !!LANE_CH[rota][k]||!LANE_CH._todos[k]}
+var MUS={rota:"MIDDLE",meu:null,ini:null,passo:"meu",classe:"",busca:"",todas:false,aberto:true};
+var CLASSES=[["Fighter","Lutador"],["Tank","Tanque"],["Mage","Mago"],["Assassin","Assassino"],["Marksman","Atirador"],["Support","Suporte"]];
+var ROTAS_UI=[["TOP","top","Top"],["JUNGLE","jungle","Jungle"],["MIDDLE","mid","Mid"],["BOTTOM","bot","Bot"],["UTILITY","support","Suporte"]];
+function initMatchup(){
+  if(muPronto)return; muPronto=true;
+  if(D&&D.stats&&D.stats.campeoes&&D.stats.campeoes.length){
+    var id=idmap[D.stats.campeoes[0].nome.toLowerCase()];
+    if(id)MUS.meu=id;
+    if(ROTA_KEY[D.stats.rota_principal])MUS.rota=ROTA_KEY[D.stats.rota_principal];
+  }
+  MUS.passo=MUS.meu?"ini":"meu";
+  muRender();
+}
+function slotMu(rotulo,id,qual){
+  var img=id?'<img src="'+icone(id)+'" alt="">':'<span class="qm">?</span>';
+  return '<div class="slot '+qual+(MUS.passo===qual?' ativo':'')+'" onclick="muPassoPara(\''+qual+'\')">'+img+'<div><small>'+rotulo+'</small><b>'+(id?esc(CH[id]||id):'Escolher')+'</b></div></div>';
+}
+function muRender(){
+  var rotas=ROTAS_UI.map(function(r){
+    return '<button type="button" class="rota'+(MUS.rota===r[0]?' on':'')+'" onclick="muRota(\''+r[0]+'\')"><img src="/static/lanes/'+r[1]+'.png" alt=""><span>'+r[2]+'</span></button>';
+  }).join("");
+  var pronto=MUS.meu&&MUS.ini;
+  $("muApp").innerHTML=
+   '<div class="card"><h3><i class="ti ti-swords"></i>Guia de matchup</h3><p class="sub" style="margin:-6px 0 12px">Escolha a rota, o seu campeão e o inimigo. Clique em VOCÊ ou INIMIGO para trocar.</p><div class="rotas">'+rotas+'</div>'+
+   '<div class="slots">'+slotMu("VOCÊ",MUS.meu,"meu")+'<span class="vsx">VS</span>'+slotMu("INIMIGO",MUS.ini,"ini")+'<button class="btn lock" type="button" '+(pronto?'':'disabled')+' onclick="gerarMatchup()">LOCK IN</button></div></div>'+
+   '<div id="muPasso"></div><div id="muOut"></div>';
+  muPasso();
+}
+function muPasso(){
+  var box=$("muPasso"); if(!box)return;
+  if(MUS.passo==="guia"){box.innerHTML="";return}
+  if(!MUS.aberto){
+    var pr=MUS.meu&&MUS.ini;
+    box.innerHTML='<div class="card dica"><i class="ti '+(pr?'ti-circle-check':'ti-pointer')+'"></i><div><b>'+(pr?'Tudo pronto!':'Lista fechada')+'</b><span>'+(pr?'Clique em LOCK IN para montar o guia desse confronto.':'Clique em uma rota, em VOCÊ ou em INIMIGO para abrir a lista de campeões.')+'</span></div>'+(pr?'<button class="btn inline" type="button" onclick="gerarMatchup()">LOCK IN</button>':'')+'</div>';
+    return;
+  }
+  var nomeRota=(ROTAS_UI.filter(function(r){return r[0]===MUS.rota})[0]||["","",""])[2];
+  var titulo=(MUS.passo==="meu"?"Escolha o seu campeão":"Escolha o campeão inimigo")+(MUS.todas?"":" · "+nomeRota);
+  var chips=CLASSES.map(function(c){return '<button type="button" class="chip'+(MUS.classe===c[0]?' on':'')+'" onclick="muClasse(\''+c[0]+'\')">'+c[1]+'</button>'}).join("")+'<button type="button" class="chip'+(MUS.todas?' on':'')+'" onclick="muTodas()">Todas as rotas</button>';
+  var fav="";
+  if(MUS.passo==="meu"&&D&&D.stats&&D.stats.campeoes&&D.stats.campeoes.length){
+    fav='<div class="fav"><small>Seus mais jogados</small>'+D.stats.campeoes.map(function(c){var id=idmap[c.nome.toLowerCase()];return id?'<img src="'+icone(id)+'" alt="'+esc(c.nome)+'" title="'+esc(c.nome)+'" onclick="muEscolher(\''+id+'\')">':''}).join("")+'</div>';
+  }
+  box.innerHTML='<div class="card"><h3>'+titulo+'</h3><div class="filtros">'+chips+'<input type="text" id="muBusca" placeholder="Buscar campeão..." autocomplete="off" value="'+esc(MUS.busca)+'" oninput="muBuscar(this.value)"></div>'+fav+'<div id="muGrade" class="grade"></div></div>';
+  muGrade();
+}
+function muGrade(){
+  var g=$("muGrade"); if(!g)return;
+  var q=MUS.busca.trim().toLowerCase(), atual=MUS.passo==="meu"?MUS.meu:MUS.ini;
+  var ids=Object.keys(CH).filter(function(k){
+    if(!MUS.todas&&!q&&!daRota(k,MUS.rota))return false;
+    if(MUS.classe&&(TAGS[k]||[]).indexOf(MUS.classe)<0)return false;
+    return !q||CH[k].toLowerCase().indexOf(q)>=0;
+  }).sort(function(a,b){return CH[a].localeCompare(CH[b])});
+  g.innerHTML=ids.length?ids.map(function(k){
+    return '<div class="tile'+(k===atual?' sel':'')+'" onclick="muEscolher(\''+k+'\')"><img src="'+icone(k)+'" loading="lazy" alt=""><span>'+esc(CH[k])+'</span></div>';
+  }).join(""):'<p class="sub">Nenhum campeão encontrado.</p>';
+}
+function muFechar(){MUS.aberto=false;MUS.classe="";MUS.busca="";MUS.todas=false}
+function muRota(r){
+  /* clicar de novo na rota já aberta fecha a lista e limpa os filtros */
+  if(MUS.rota===r&&MUS.aberto&&MUS.passo!=="guia"){muFechar();muRender();return}
+  MUS.rota=r;MUS.aberto=true; if(MUS.passo==="guia")MUS.passo="ini"; muRender()
+}
+function muTodas(){MUS.todas=!MUS.todas; muPasso()}
+function muClasse(c){MUS.classe=(MUS.classe===c?"":c); muPasso()}
+function muBuscar(v){MUS.busca=v; muGrade()}
+function muPassoPara(p){
+  /* clicar de novo em VOCÊ/INIMIGO já aberto fecha a lista */
+  if(MUS.passo===p&&MUS.aberto){muFechar();muRender();return}
+  MUS.passo=p;MUS.aberto=true; muRender()
+}
+function muEscolher(id){
+  MUS.aberto=true;
+  if(MUS.passo==="meu"){MUS.meu=id; MUS.passo="ini"}else{MUS.ini=id}
+  muRender();
+}
+function gerarMatchup(){
+  if(!MUS.meu||!MUS.ini)return;
+  MUS.passo="guia"; muPasso();
+  var out=$("muOut");
+  out.innerHTML='<div class="carregando"><i class="ti ti-loader-2"></i>Montando o guia. Na primeira vez de cada confronto leva uns 10 segundos...</div>';
+  api("/api/matchup",{meu:MUS.meu,inimigo:MUS.ini,rota:MUS.rota}).then(function(x){
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){out.innerHTML='<div class="msg" style="margin-top:14px">'+esc(x.j.erro||"Erro.")+'</div>';return}
+    MU=x.j; renderMatchup(x.j);
+  });
+}
+function secaoMu(titulo,icone,itens,mais,cor){
+  var h='<div class="card"><h3><i class="ti '+icone+'"></i>'+titulo+'</h3>'+itens.map(function(t){return '<div class="row" style="font-size:14.5px"><span class="sq '+cor+'"></span><span>'+esc(t)+'</span></div>'}).join("");
+  if(mais>0)h+='<div class="bloq mini"><div class="conteudo"><div class="row" style="font-size:14.5px"><span class="sq '+cor+'"></span><span>Mais uma dica prática para este momento do confronto.</span></div><div class="row" style="font-size:14.5px"><span class="sq '+cor+'"></span><span>Outra dica que só o premium consegue ler.</span></div></div><div class="trava"><i class="ti ti-lock"></i><span>+'+mais+(mais===1?' dica':' dicas')+' no premium</span><a class="ver" onclick="ir(\'assinatura\')">Ver o que inclui →</a></div></div>';
+  return h+'</div>';
+}
+function renderMatchup(g){
+  var dif=g.dificuldade==="fácil"?"facil":(g.dificuldade==="difícil"?"dificil":"");
+  var rap='<div class="card rapido">'+[["Começo","ti-sunrise",g.early[0]],["Meio","ti-sun",g.mid[0]],["Fim","ti-moon",g.late[0]]].map(function(r){return '<div class="rl"><i class="ti '+r[1]+'"></i><div><small>'+r[0].toUpperCase()+'</small>'+esc(r[2]||"")+'</div></div>'}).join("")+(g.premium&&g.cuidado.length?'<div class="rl cuid"><i class="ti ti-alert-triangle"></i><div><small>CUIDADO</small>'+esc(g.cuidado[0])+'</div></div>':'')+'</div>';
+  var hist="";
+  if(g.historico){
+    hist=g.historico.jogos?'Nas suas últimas partidas você enfrentou '+esc(g.inimigo.nome)+' <b>'+g.historico.jogos+(g.historico.jogos===1?' vez':' vezes')+'</b>: '+g.historico.vitorias+'V e '+(g.historico.jogos-g.historico.vitorias)+'D.':'Você ainda não enfrentou '+esc(g.inimigo.nome)+' nas suas últimas partidas.';
+  }
+  var cuidado=g.premium?secaoMu("Cuidado com","ti-alert-triangle",g.cuidado,0,""):
+    '<div class="card"><h3><i class="ti ti-alert-triangle"></i>Cuidado com</h3><div class="bloq mini"><div class="conteudo"><div class="row"><span class="sq"></span><span>Habilidade do inimigo que você precisa respeitar, e por quê.</span></div><div class="row"><span class="sq"></span><span>Outra habilidade perigosa neste confronto.</span></div></div><div class="trava"><i class="ti ti-lock"></i><span>'+g.mais_cuidado+' alertas no premium</span><a class="ver" onclick="ir(\'assinatura\')">Ver o que inclui →</a></div></div></div>';
+  var ask=g.premium?'<div style="margin-top:14px"><button class="btn inline" type="button" onclick="perguntarMu()"><i class="ti ti-message-chatbot"></i> Perguntar ao coach sobre este confronto</button></div>':'';
+  $("muOut").innerHTML=
+   '<div class="card" style="margin-top:14px"><div class="vsb"><div class="lado"><img src="'+icone(g.meu.id)+'" alt=""><small>VOCÊ</small><b>'+esc(g.meu.nome)+'</b></div><b style="color:var(--muted)">contra</b><div class="lado ini"><img src="'+icone(g.inimigo.id)+'" alt=""><small>INIMIGO</small><b>'+esc(g.inimigo.nome)+'</b></div>'+
+   '<div style="flex:1;min-width:220px"><span class="dif '+dif+'">'+esc(g.dificuldade)+'</span><p style="margin:10px 0 0;font-size:15.5px;line-height:1.5">'+esc(g.resumo)+'</p>'+(hist?'<p class="sub" style="margin:8px 0 0">'+hist+'</p>':'')+'</div></div></div>'+
+   '<div style="margin-top:14px">'+rap+'</div>'+
+   '<p class="sub" style="margin:18px 0 -6px">Detalhes</p>'+
+   '<div class="mug">'+secaoMu("Começo do jogo","ti-sunrise",g.early,g.mais.early,"bom")+secaoMu("Meio do jogo","ti-sun",g.mid,g.mais.mid,"bom")+secaoMu("Fim do jogo","ti-moon",g.late,g.mais.late,"bom")+'</div>'+
+   '<div style="margin-top:14px">'+cuidado+'</div>'+ask+
+   '<p class="aviso">Guia gerado por IA a partir das habilidades dos campeões. Pode errar detalhes do patch atual: confie no seu olho e na sua experiência.</p>';
+}
+function perguntarMu(){
+  if(!MU)return;
+  ir("coach");
+  enviar("Vou jogar de "+MU.meu.nome+" contra "+MU.inimigo.nome+". Com base nas minhas partidas, o que eu preciso cuidar nesse confronto?");
+}
+function dots(i,n){
+  var c=D.checklist, ord=[], h="", antes=null;
+  for(var k=0;k<Math.min(n,D.partidas.length);k++)ord.push(k);
+  ord.reverse();
+  ord.forEach(function(k){
+    var dep=(D.partidas[k].fim||0)>=c.criado;
+    if(antes===true&&dep)h+='<span class="sepd"></span>';
+    antes=!dep;
+    var v=c.res[k][i];
+    h+='<span class="dt '+(v===true?"ok":(v===false?"no":"na"))+'" title="'+esc(D.partidas[k].campeao)+'"></span>';
+  });
+  return h;
+}
+function resumoChk(){
+  var c=D.checklist, a=c.antes, d=c.depois;
+  return {antes:a.pct===null?"sem dados":a.pct+"%",
+          depois:d.n===0?"jogue a próxima":(d.pct===null?"sem dados":d.pct+"%"),
+          diff:(a.pct!==null&&d.pct!==null)?(d.pct-a.pct):null, n:d.n};
+}
+function checklistCompacto(){
+  var c=D.checklist; if(!c)return "";
+  var r=resumoChk();
+  var h=c.itens.map(function(it,i){return '<div class="chk"><div class="ct">'+esc(it.label)+'</div><div class="dts">'+dots(i,6)+'</div></div>'}).join("");
+  h+='<div class="resu"><span>Antes: <b>'+r.antes+'</b></span><span>Depois: <b>'+r.depois+'</b></span></div>';
+  h+='<button class="btn ghost" type="button" onclick="ir(\'checklist\')">Ver checklist completo</button>';
+  return h;
+}
+function pctItem(i,depois){
+  var c=D.checklist,t=0,o=0,antesIdx=[];
+  D.partidas.forEach(function(p,k){if((p.fim||0)<c.criado&&antesIdx.length<5)antesIdx.push(k)});
+  D.partidas.forEach(function(p,k){
+    var dep=(p.fim||0)>=c.criado;
+    if(dep!==depois)return;
+    if(!depois&&antesIdx.indexOf(k)<0)return;
+    var r=c.res[k][i]; if(r!==null){t++; if(r)o++}
+  });
+  return t?Math.round(100*o/t):null;
+}
+function renderChecklist(){
+  var c=D.checklist, box=$("chkBox"); if(!c){box.innerHTML="";return}
+  var r=resumoChk(), dif=r.diff===null?"-":((r.diff>0?"+":"")+r.diff+" pontos");
+  var itens=c.itens.map(function(it,i){
+    var a=pctItem(i,false), d=pctItem(i,true);
+    return '<div class="chkw"><div class="chkl"><div class="ctt"><span class="ic">'+((it.como&&it.como.img)?'<img src="'+it.como.img+'" alt="">':'<i class="ti '+((it.como&&it.como.icone)||"ti-target")+'"></i>')+'</span><b>'+esc(it.label)+'</b></div><div class="dts">'+dots(i,10)+'</div><div class="pc"><span>Antes<b>'+(a===null?"-":a+"%")+'</b></span><span>Depois<b>'+(d===null?"-":d+"%")+'</b></span></div></div>'+comoHtml(it)+'</div>';
+  }).join("");
+  var nota=D.premium?(c.itens.length<5?'<p class="nota">Seu checklist tem '+c.itens.length+' metas. Clique em Refazer para chegar a 5.</p>':''):'<p class="nota">O plano básico tem '+c.itens.length+' metas. No premium o checklist vai até 5 metas.</p>';
+  box.innerHTML=focoHtml()+'<div class="card"><h3><i class="ti ti-checklist"></i>Seu checklist</h3><p class="sub" style="margin:-6px 0 16px">Metas escolhidas pelas suas últimas partidas. A cada partida nova, o app confere sozinho se você cumpriu cada uma.</p>'+
+   '<p class="resu2">Antes: <b>'+r.antes+'</b> &nbsp;·&nbsp; Depois: <b>'+r.depois+'</b> &nbsp;·&nbsp; Evolução: <b>'+dif+'</b></p>'+
+   itens+'<p class="legenda"><span class="dt ok"></span> cumpriu <span class="dt no"></span> falhou <span class="dt na"></span> não se aplica. A barra vertical marca quando você começou o checklist.</p>'+nota+
+   '<button class="btn ghost inline" type="button" onclick="refazerChk()">Refazer checklist</button></div>';
+}
+function refazerChk(){api("/api/checklist/refazer",{}).then(function(){carregarPainel()})}
+function hexA(h,a){var n=parseInt(h.slice(1),16);return "rgba("+(n>>16&255)+","+(n>>8&255)+","+(n&255)+","+a+")"}
+function corWr(s){var w=s.jogos?100*s.vitorias/s.jogos:0;return w>=50?"#2ee59d":(w>=40?"#f5c451":"#ff5c7a")}
+function ringHtml(s){var w=s.jogos?Math.round(100*s.vitorias/s.jogos):0;return '<div class="ring" style="--p:'+w+';--c:'+corWr(s)+'"><span>'+w+'%</span></div>'}
+function temaElo(){
+  var r=D.rank, cor=(r&&r.tier&&TIER_COR[r.tier])||"#a07bff", box=$("v-painel");
+  box.style.setProperty("--tier",cor);
+  var head=box.querySelector(".head"); if(!head)return;
+  var cs=D.stats.campeoes&&D.stats.campeoes[0], id=cs&&idmap[cs.nome.toLowerCase()];
+  var img=id?",url(https://ddragon.leagueoflegends.com/cdn/img/champion/splash/"+id+"_0.jpg)":"";
+  head.style.backgroundImage="radial-gradient(circle at 92% 50%,"+hexA(cor,0.34)+",transparent 46%),linear-gradient(90deg,rgba(11,7,25,.97) 0%,rgba(11,7,25,.82) 48%,rgba(11,7,25,.5) 100%)"+img;
+}
+function nomeCamp(c){return CH[idmap[String(c).toLowerCase()]]||c}
+function renderFila(){
+  var box=$("filaBox"); if(!box)return;
+  if(!D||!D.checklist){box.innerHTML='<div class="carregando"><i class="ti ti-loader-2"></i>Carregando...</div>';return}
+  var f=D.foco, c=D.checklist, itens, titulo, sub;
+  if(f){itens=f.itens.slice(0,3); titulo="Foco para o próximo "+nomeCamp(f.campeao); sub=f.confirmado?"Foco confirmado. Boa fila!":"Leia e toque em Pronto."}
+  else{itens=c.itens.slice(0,3); titulo="Suas 3 metas"; sub="Bata o olho e entre na fila."}
+  var ids=c.itens.map(function(x){return x.id});
+  var tiles=itens.map(function(it){
+    var m=it.como||{}, idx=ids.indexOf(it.id);
+    return '<div class="tile3">'+(m.img?'<img class="gi" src="'+m.img+'" alt="">':'<i class="ti '+(m.icone||"ti-target")+'"></i>')+'<h2>'+esc(m.curto||it.label)+'</h2><p>'+esc(m.dica||"")+'</p>'+(idx>=0?'<div class="dts" style="justify-content:center">'+dots(idx,5)+'</div>':'')+'</div>';
+  }).join("");
+  var pend=f&&!f.confirmado;
+  box.innerHTML='<div class="filah"><h1>'+esc(titulo)+'</h1><span>'+sub+'</span></div><div class="tiles3" style="grid-template-columns:repeat('+itens.length+',minmax(0,1fr))">'+tiles+'</div>'+
+   '<button class="btn gigante" type="button" onclick="filaPronto()">'+(pend?'Li e vou seguir. Pronto, bora!':'Pronto, bora!')+'</button>'+
+   '<p class="filal"><a class="ver" onclick="ir(\'matchup\')">Ver o matchup rápido →</a><a class="ver" onclick="ir(\'checklist\')">Ver o checklist completo →</a></p>';
+}
+function filaPronto(){
+  var f=D.foco;
+  if(f&&!f.confirmado){api("/api/foco/confirmar",{}).then(function(){carregarPainel(function(){ir("fila");aviso("Foco confirmado. Boa partida!",true)})});return}
+  aviso("Boa partida!",true);
+}
+function comoHtml(it){
+  var c=it.como; if(!c||!c.passos||!c.passos.length)return "";
+  var h='<details class="como"><summary>Como fazer</summary><ol>'+c.passos.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ol>';
+  if(c.treino)h+='<div class="treino"><b>Treino:</b> '+esc(c.treino)+'</div>';
+  else if(!D.premium)h+='<div class="treino"><i class="ti ti-lock" style="color:var(--gold)"></i> <b>Treino prático</b> para fixar essa meta: no premium</div>';
+  if(c.mais>0)h+='<p class="nota" style="margin:8px 0 0"><a class="ver" onclick="ir(\'assinatura\')">+'+c.mais+(c.mais===1?' passo':' passos')+' e treino prático no premium →</a></p>';
+  return h+'</details>';
+}
+function aviso(t,ok){var d=document.createElement("div");d.className="toast"+(ok?" ok":"");d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},5000)}
+function focoAlerta(){
+  var f=D.foco; if(!f)return "";
+  var nome=nomeCamp(f.campeao);
+  if(!f.confirmado)return '<div class="alerta"><div><b>Antes de jogar de '+esc(nome)+': confira o seu foco</b><span>Você tem '+f.itens.length+(f.itens.length===1?' meta':' metas')+' para a próxima partida. Só conta depois que você confirmar que leu.</span></div><button class="btn inline" type="button" onclick="ir(\'checklist\')">Conferir agora</button></div>';
+  if(f.partidas.length){
+    var tot=0,ok=0; f.partidas.forEach(function(p){p.res.forEach(function(r){if(r!==null){tot++;if(r)ok++}})});
+    return '<div class="alerta"><div><b>Resultado do seu foco de '+esc(nome)+': '+ok+' de '+tot+' metas cumpridas</b><span>Veja o detalhe no Checklist.</span></div><button class="btn inline ghost" type="button" onclick="ir(\'checklist\')">Ver</button></div>';
+  }
+  return "";
+}
+function focoHtml(){
+  var f=D.foco; if(!f)return "";
+  var nome=nomeCamp(f.campeao);
+  var cab='<div class="fh"><img src="'+icone(f.campeao)+'" alt=""><div><small>FOCO PARA O SEU PRÓXIMO</small><b>'+esc(nome)+'</b></div></div>';
+  var metas=f.itens.map(function(it){return '<div class="row" style="margin-bottom:2px;font-size:15px"><span class="sq neutro"></span><span>'+esc(it.label)+'</span></div>'+comoHtml(it)}).join("");
+  var corpo;
+  if(!f.confirmado){
+    corpo='<p class="sub" style="margin:0 0 12px">Leia as metas, confirme e só depois entre na fila. As partidas jogadas depois da confirmação são conferidas automaticamente.</p><button class="btn inline" type="button" onclick="confirmarFoco()"><i class="ti ti-check"></i> Li e vou seguir</button>';
+  }else if(!f.partidas.length){
+    corpo='<p class="sub" style="margin:0">Foco confirmado. Jogue uma partida de '+esc(nome)+' e o app confere cada meta sozinho.</p>';
+  }else{
+    corpo=f.partidas.map(function(p){
+      return '<div style="margin-bottom:12px"><b class="'+(p.vitoria?"v":"d")+'">'+(p.vitoria?"Vitória":"Derrota")+'</b>'+f.itens.map(function(it,i){
+        var r=p.res[i], ic=r===true?"ti-circle-check":(r===false?"ti-circle-x":"ti-minus"), cor=r===true?"var(--green)":(r===false?"var(--red)":"var(--muted)");
+        return '<div class="row" style="margin:6px 0 0;font-size:14px"><i class="ti '+ic+'" style="font-size:18px;color:'+cor+'"></i><span>'+esc(it.label)+'</span></div>';
+      }).join("")+'</div>';
+    }).join("");
+  }
+  return '<div class="card fococ"><h3><i class="ti ti-target-arrow"></i>Foco da próxima partida</h3>'+cab+metas+'<div class="fres">'+corpo+'</div><p style="margin:12px 0 0"><a class="ver" onclick="removerFoco()">Remover este foco</a></p></div>';
+}
+function confirmarFoco(){api("/api/foco/confirmar",{}).then(function(){carregarPainel(function(){ir("checklist")})})}
+function removerFoco(){api("/api/foco/remover",{}).then(function(){carregarPainel(function(){ir("checklist")})})}
+function adicionarFoco(mid){
+  api("/api/foco/adicionar",{sid:sid,mid:mid}).then(function(x){
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){aviso(x.j.erro||"Erro.");return}
+    carregarPainel(function(){ir("checklist")});
+  });
+}
+function addFocoBtn(mid){
+  if(!mid)return;
+  var v=$("msgs"), d=document.createElement("div");
+  d.className="m c"; d.style.background="transparent"; d.style.border="0"; d.style.padding="0";
+  d.innerHTML='<button class="btn inline" type="button" onclick="adicionarFoco(\''+mid+'\')"><i class="ti ti-checklist"></i> Adicionar ao checklist</button>';
+  v.appendChild(d); v.scrollTop=v.scrollHeight;
+}
+function extra(v){return v!==null&&v!==undefined?'<em>nas vitórias: '+n(v)+'</em>':''}
+function trava(html){
+  if(D.premium)return html;
+  return '<div class="bloq"><div class="conteudo">'+html+'</div><div class="trava"><i class="ti ti-lock"></i><b>Conteúdo premium</b><span>Veja o que mais te custa e o plano para a próxima partida, feitos com as suas próprias partidas.</span><button class="btn inline" onclick="ir(\'assinatura\')">Desbloquear premium</button></div></div>';
+}
+
+/* ---------- evolução: últimas 5 partidas contra as anteriores ---------- */
+function evolucao(){
+  var p=D.partidas||[]; if(p.length<7)return null;
+  var rec=p.slice(0,5), ant=p.slice(5,15);
+  function m(a,f){var v=a.map(f).filter(function(x){return x!==null&&x!==undefined});return v.length?v.reduce(function(s,x){return s+x},0)/v.length:null}
+  var farmou=function(a){return a.filter(function(x){return x.rota!=="UTILITY"&&x.rota!=="JUNGLE"})};
+  var r=[
+   {n:"Vitórias",a:100*m(ant,function(x){return x.vitoria?1:0}),b:100*m(rec,function(x){return x.vitoria?1:0}),suf:"%",bom:1,casas:0},
+   {n:"Mortes antes dos 8 min",a:m(ant,function(x){return x.mortes8}),b:m(rec,function(x){return x.mortes8}),suf:"",bom:-1,casas:1},
+   {n:"CS aos 10 min",a:m(farmou(ant),function(x){return x.cs10}),b:m(farmou(rec),function(x){return x.cs10}),suf:"",bom:1,casas:1}
+  ].filter(function(x){return x.a!==null&&x.b!==null&&!isNaN(x.a)&&!isNaN(x.b)});
+  r.forEach(function(x){x.d=x.b-x.a;x.ok=x.bom*x.d>=0;x.igual=Math.abs(x.d)<(x.casas?0.15:1)});
+  return r.length?r:null;
+}
+function evolucaoHtml(){
+  var r=evolucao(); if(!r)return "";
+  var fmt=function(v,c){return String(c?v.toFixed(1):Math.round(v)).replace(".",",")};
+  return '<div class="card" style="margin-bottom:14px"><h3><i class="ti ti-trending-up"></i>Sua evolução <small style="color:var(--muted);font-weight:400;font-size:12.5px">últimas 5 partidas contra as '+Math.min(10,D.partidas.length-5)+' anteriores</small></h3><div class="evo">'+
+   r.map(function(x){
+     var cls=x.igual?"ig":(x.ok?"up":"dn"), ic=x.igual?"ti-minus":((x.d>0)?"ti-arrow-up-right":"ti-arrow-down-right");
+     return '<div class="ev '+cls+'"><small>'+x.n+'</small><b>'+fmt(x.b,x.casas)+x.suf+'</b><span><i class="ti '+ic+'"></i> era '+fmt(x.a,x.casas)+x.suf+'</span></div>';
+   }).join("")+'</div></div>';
+}
+function renderPainel(){
+  var s=D.stats, chave="plano:"+D.riotId, salvo={};
+  try{salvo=JSON.parse(localStorage.getItem(chave)||"{}")}catch(e){}
+  $("avTop").src="https://ddragon.leagueoflegends.com/cdn/"+ver+"/img/profileicon/"+D.icone+".png";$("avTop").hidden=false;
+  var ach=lista(D.achados,function(a){return '<div class="row"><span class="sq '+a.tipo+'"></span><span>'+esc(a.texto)+'</span></div>'});
+  var pl=lista(D.plano,function(t){return '<label class="row"><input type="checkbox" data-t="'+esc(t)+'"'+(salvo[t]?" checked":"")+'><span>'+esc(t)+'</span></label>'});
+  $("v-painel").innerHTML=
+  '<img class="bannerp" src="/static/banner.jpg?v=3" alt="Do Ferro à Platina em 30 dias">'+focoAlerta()+
+  '<div class="head"><div class="who"><img src="https://ddragon.leagueoflegends.com/cdn/'+ver+'/img/profileicon/'+D.icone+'.png" alt=""><div><h1>'+esc(D.riotId)+'</h1><p>'+(s.rota_principal?esc(s.rota_principal)+' • ':'')+'suas últimas '+s.jogos+' partidas'+(D.nivel?' • nível '+D.nivel:'')+'</p></div></div>'+emblemaTopo()+'</div>'+barraElo()+
+  '<div class="stats">'+
+   '<div class="card stat" style="border-top:3px solid '+corWr(s)+'"><small>Vitórias</small><b>'+s.vitorias+' de '+s.jogos+'</b>'+ringHtml(s)+'</div>'+
+   '<div class="card stat"><i class="ti ti-clock big"></i><small>Mortes antes dos 8 min</small><b>'+n(s.mortes8)+'</b>'+extra(s.mortes8_v)+'</div>'+
+   '<div class="card stat"><i class="ti ti-swords big"></i><small>CS aos 10 min</small><b>'+n(s.cs10)+'</b>'+extra(s.cs10_v)+'</div>'+
+   '<div class="card stat"><i class="ti ti-eye big"></i><small>Visão por minuto</small><b>'+n(s.visao_min)+'</b></div>'+
+  '</div>'+evolucaoHtml()+
+  ('<div class="cols">'+
+   '<div class="card"><h3><i class="ti ti-target-arrow"></i>O que mais te custa</h3>'+ach+'</div>'+
+   '<div class="card plano"><h3><i class="ti ti-checklist"></i>Seu checklist</h3>'+checklistCompacto()+'</div>'+
+  '</div>')+
+  '<div class="card bottom"><div class="l"><span class="play"><i class="ti ti-player-play"></i></span><div><p class="t">Analisar sua última partida</p><p class="d">O coach lê a partida minuto a minuto e aponta os erros que mais custaram.</p></div></div><div style="display:flex;align-items:center;gap:12px">'+(D.premium?'':(D.analise_gratis?'<span class="pill">1 análise grátis</span>':'<span class="pill gold"><i class="ti ti-crown"></i> Premium</span>'))+'<button class="btn inline'+((D.premium||D.analise_gratis)?'':' ghost')+'" id="bUlt">'+(D.premium?'Analisar':(D.analise_gratis?'Analisar grátis':'Conhecer o premium'))+'</button></div></div>';
+  document.querySelectorAll("#v-painel input[type=checkbox]").forEach(function(c){
+    c.onchange=function(){var o={};document.querySelectorAll("#v-painel input[type=checkbox]").forEach(function(k){o[k.getAttribute("data-t")]=k.checked});try{localStorage.setItem(chave,JSON.stringify(o))}catch(e){}}
+  });
+    $("bUlt").onclick=function(){if(D.premium){ir("coach");ultima()}else if(D.analise_gratis){analiseGratis()}else{ir("assinatura")}};
+  temaElo();renderTopo();
+}
+
+function renderPartidas(){
+  var linhas=D.partidas.map(function(p){
+    return '<tr><td class="'+(p.vitoria?"v":"d")+'">'+(p.vitoria?"Vitória":"Derrota")+'</td><td><img src="'+icone(p.campeao)+'" alt="">'+esc(p.campeao)+'</td><td>'+esc(p.rota||"-")+'</td><td>'+esc(p.oponente||"-")+'</td><td>'+p.k+'/'+p.d+'/'+p.a+'</td><td>'+n(p.cs10)+'</td><td>'+p.mortes8+'</td><td>'+p.minutos+' min</td></tr>';
+  }).join("");
+  $("tabela").innerHTML='<table><thead><tr><th>Resultado</th><th>Campeão</th><th>Rota</th><th>Contra</th><th>KDA</th><th>CS aos 10</th><th>Mortes antes dos 8</th><th>Duração</th></tr></thead><tbody>'+linhas+'</tbody></table>';
+}
+
+var TIER_COR={"Ferro":"#9a9a9a","Bronze":"#c18a5a","Prata":"#b4bfcc","Ouro":"#e0b43c","Platina":"#3fc1b0","Esmeralda":"#2ecf7a","Diamante":"#6a8cff","Mestre":"#b36bff","Grão-Mestre":"#ff5c7a","Desafiante":"#f5c451"};
+function atras(ms){
+  if(!ms)return "";
+  var m=Math.floor((Date.now()-ms)/60000);
+  if(m<60)return "há "+Math.max(m,1)+" min";
+  var h=Math.floor(m/60); if(h<24)return "há "+h+" h";
+  var d=Math.floor(h/24); if(d<30)return "há "+d+(d===1?" dia":" dias");
+  var mm=Math.floor(d/30); return "há "+mm+(mm===1?" mês":" meses");
+}
+var ROTA={"TOP":"Top","JUNGLE":"Jungle","MIDDLE":"Mid","BOTTOM":"Bot","UTILITY":"Suporte"};
+function detalhe(p,idx){
+  var h='<div class="det">'+timesHtml(p.times)+'<b style="font-size:14px">Pontos de atenção desta partida</b><div style="margin-top:10px">';
+  if(p.pontos.length){
+    h+=p.pontos.map(function(t){return '<div class="row" style="margin-bottom:9px;font-size:14.5px"><span class="sq '+t.tipo+'"></span><span>'+esc(t.texto)+'</span></div>'}).join("");
+  }else if(!p.mais){
+    h+='<div class="row" style="font-size:14.5px"><span class="sq bom"></span><span>Nada grave nesta partida. Boa.</span></div>';
+  }
+  if(p.mais>0){
+    h+='<div class="bloq mini" style="margin-top:4px"><div class="conteudo"><div class="row" style="font-size:14.5px"><span class="sq"></span><span>Outro ponto de atenção desta partida, com horário e detalhe.</span></div><div class="row" style="font-size:14.5px"><span class="sq"></span><span>Mais um ponto que só aparece no plano premium.</span></div></div><div class="trava"><i class="ti ti-lock"></i><span>+'+p.mais+(p.mais===1?' ponto':' pontos')+' no premium</span><a class="ver" onclick="ir(\'assinatura\')">Ver o que inclui →</a></div></div>';
+  }
+  if(p.checklist&&p.checklist.length){
+    h+='</div><b style="font-size:14px;display:block;margin-top:14px">Checklist desta partida</b><div style="margin-top:8px">'+p.checklist.map(function(c){
+      var ic=c.ok===true?"ti-circle-check":(c.ok===false?"ti-circle-x":"ti-minus"), cor=c.ok===true?"var(--green)":(c.ok===false?"var(--red)":"var(--muted)");
+      return '<div class="row" style="margin-bottom:7px;font-size:14.5px"><i class="ti '+ic+'" style="font-size:19px;color:'+cor+'"></i><span>'+esc(c.label)+'</span></div>';
+    }).join("");
+  }
+  h+='</div><div style="margin-top:12px">';
+  if(D.premium){
+    h+='<button class="btn inline" type="button" onclick="analisarPartida('+idx+')"><i class="ti ti-sparkles"></i> Analisar esta partida com IA</button>';
+  }else if(idx===0&&D.analise_gratis){
+    h+='<button class="btn inline" type="button" onclick="ir(\'painel\');analiseGratis()"><i class="ti ti-sparkles"></i> Analisar grátis</button><div style="margin-top:12px">'+CTA()+'</div>';
+  }else{
+    h+=CTA();
+  }
+  return h+'</div></div>';
+}
+function abrir(i){var el=document.querySelectorAll(".pj")[i];if(el)el.classList.toggle("aberto")}
+function analisarPartida(i){ir("coach");ultima(D.partidas[i].mid)}
+function linhaRank(r,nome){
+  if(!r||!r.tier)return '<div class="rkl"><div class="rkb vz"><i class="ti ti-shield"></i></div><div><small>'+nome+'</small><b>Sem ranque</b></div></div>';
+  var tot=r.vitorias+r.derrotas, wr=tot?Math.round(r.vitorias*100/tot):0, cor=TIER_COR[r.tier]||"#fff";
+  return '<div class="rkl"><img class="rkb" src="'+emb(r.tier_id)+'" alt="" style="filter:drop-shadow(0 0 14px '+cor+')"><div><small>'+nome+'</small><b style="color:'+cor+'">'+esc(r.tier)+(DIVS[r.rank]?' '+esc(r.rank):'')+'</b><span>'+r.lp+' PDL · '+r.vitorias+'V '+r.derrotas+'D · '+wr+'%</span></div></div>';
+}
+var FILA="solo", LEVES={};
+function timesHtml(t){
+  if(!t)return "";
+  function lado(arr,cls,nome){return '<div class="lado '+cls+'"><b>'+nome+'</b>'+arr.map(function(c){return '<div class="c'+(c.eu?' eu':'')+'"><img src="'+icone(c.campeao)+'" alt=""><span style="color:inherit;font-size:13px">'+esc(c.campeao)+(c.eu?' (você)':'')+'</span></div>'}).join("")+'</div>'}
+  return '<div class="tm">'+lado(t.azul,"az","Time azul")+lado(t.vermelho,"vm","Time vermelho")+'</div>';
+}
+function trocarFila(f){
+  FILA=f;
+  if(f!=="solo"&&!LEVES[f]){
+    $("tabela").querySelector(".lista-jogos").innerHTML='<div class="vazio"><i class="ti ti-loader-2"></i> Lendo partidas...</div>';
+    api("/api/partidas",{fila:f}).then(function(x){
+      if(x.status===401){mostrarAuth();return}
+      LEVES[f]=x.ok?x.j.partidas:[]; if(!x.ok)LEVES[f].erro=x.j.erro;
+      renderPartidas2();
+    });
+  }
+  renderPartidas2();
+}
+function textoAtualizado(){return D&&D.atualizado?"atualizado "+atras(D.atualizado):""}
+function atualizar(){
+  var b=$("bAtu"); if(!b||b.disabled)return;
+  var falta=Math.ceil((D.atualizado+D.intervalo*1000-Date.now())/1000);
+  if(falta>0){$("atuTxt").textContent="já está atualizado. Tente de novo em "+falta+" s";return}
+  b.disabled=true;$("atuTxt").textContent="atualizando...";
+  api("/api/painel",{atualizar:true}).then(function(x){
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){b.disabled=false;$("atuTxt").textContent=x.j.erro||"não consegui atualizar";return}
+    D=x.j;sid=D.sid;LEVES={};PLANO=null;
+    var voltar=FILA;
+    renderPainel();renderChecklist();renderFila();
+    if(voltar!=="solo"){api("/api/partidas",{fila:voltar,atualizar:true}).then(function(y){LEVES[voltar]=y.ok?y.j.partidas:[];FILA=voltar;renderPartidas2()})}
+    else renderPartidas2();
+  });
+}
+function jogoHtml(p,idx,leve){
+  var kda=p.d===0?"Perfeito":((p.k+p.a)/p.d).toFixed(2).replace(".",",")+":1";
+  var it=(p.itens||[]).map(function(i){return i?'<img src="https://ddragon.leagueoflegends.com/cdn/'+ver+'/img/item/'+i+'.png" alt="">':'<span class="vz"></span>'}).join("");
+  return '<div class="pj"><div class="jogo '+(p.vitoria?"w":"l")+'" onclick="abrir('+idx+')"><div class="r"><b class="'+(p.vitoria?"v":"d")+'">'+(p.vitoria?"Vitória":"Derrota")+'</b><span>'+atras(p.fim)+'</span><span>'+p.minutos+' min</span></div>'+
+    '<div class="ch"><img src="'+icone(p.campeao)+'" alt=""><small>'+esc(ROTA[p.rota]||p.rota||"")+'</small></div>'+
+    '<div class="kk"><b>'+p.k+' / '+p.d+' / '+p.a+'</b><span>'+kda+' KDA</span></div>'+
+    '<div class="cs"><b>CS '+p.cs+'</b>'+(leve?'':'<span>'+n(p.cs10)+' aos 10 min</span>')+'</div>'+
+    '<div class="vs">'+((!leve&&p.oponente)?'<img src="'+icone(p.oponente)+'" alt=""><small>oponente</small>':'')+'</div>'+
+    '<div class="it">'+it+'</div><i class="ti ti-chevron-down sv"></i></div>'+
+    (leve?'<div class="det">'+timesHtml(p.times)+'</div>':detalhe(p,idx))+'</div>';
+}
+function jogosDaFila(){
+  if(FILA==="solo")return D.partidas.map(function(p,i){return jogoHtml(p,i,false)}).join("");
+  var l=LEVES[FILA];
+  if(!l)return '<div class="vazio"><i class="ti ti-loader-2"></i> Lendo partidas...</div>';
+  if(l.erro)return '<div class="vazio">'+esc(l.erro)+'</div>';
+  if(!l.length)return '<div class="vazio">Nenhuma partida recente nessa fila.</div>';
+  return l.map(function(p,i){return jogoHtml(p,i,true)}).join("");
+}
+
+/* ---------- topo: sino e perfil ---------- */
+function fecharMenus(){["mSino","mPerfil"].forEach(function(i){var m=$(i);if(m)m.hidden=true})}
+function abrirMenu(id){var m=$(id),on=m.hidden;fecharMenus();m.hidden=!on}
+function avisos(){
+  var a=[],f=D&&D.foco;
+  if(f&&!f.confirmado)a.push({ic:"ti-target-arrow",t:"Confira o seu foco de "+nomeCamp(f.campeao),d:"Leia as metas antes da próxima fila.",go:"checklist"});
+  if(f&&f.confirmado&&f.partidas.length){var tot=0,ok=0;f.partidas.forEach(function(p){p.res.forEach(function(r){if(r!==null){tot++;if(r)ok++}})});a.push({ic:"ti-circle-check",t:"Foco de "+nomeCamp(f.campeao)+": "+ok+" de "+tot+" metas cumpridas",d:"Veja o detalhe no Checklist.",go:"checklist"})}
+  var ev=evolucao(); if(ev){var mel=ev.filter(function(x){return !x.igual&&x.ok});if(mel.length)a.push({ic:"ti-trending-up",t:"Você melhorou em "+mel.map(function(x){return x.n.toLowerCase()}).join(" e "),d:"Veja a comparação no Painel.",go:"painel"})}
+  if(D&&!D.premium&&D.analise_gratis)a.push({ic:"ti-sparkles",t:"Você tem 1 análise grátis",d:"Use na sua última partida.",go:"painel"});
+  return a;
+}
+function renderTopo(){
+  if(!D)return;
+  var r=D.rank, elo=(r&&r.tier_id)?esc(r.tier)+(DIVS[r.rank]?" "+esc(r.rank):"")+" · "+r.lp+" PDL":"Sem ranque";
+  var cor=(r&&r.tier)?(TIER_COR[r.tier]||"#fff"):"#fff";
+  $("mPerfil").innerHTML=
+   '<div class="mh"><img class="pi" src="https://ddragon.leagueoflegends.com/cdn/'+ver+'/img/profileicon/'+D.icone+'.png" alt=""><div><b>'+esc(D.riotId)+'</b><span>'+(D.nivel?'Nível '+D.nivel+' · ':'')+'<em style="font-style:normal;color:'+cor+'">'+elo+'</em></span></div>'+((r&&r.tier_id)?'<img class="br" src="'+emb(r.tier_id)+'" alt="">':'')+'</div>'+
+   '<div class="pl">Plano <b>'+(D.premium?"Premium":"Básico")+'</b>'+(D.atualizado?' · atualizado '+atras(D.atualizado):'')+'</div>'+
+   '<button type="button" class="mi" data-a="partidas"><i class="ti ti-history"></i>Minhas partidas</button>'+
+   '<button type="button" class="mi" data-a="atualizar"><i class="ti ti-refresh"></i>Atualizar dados</button>'+
+   '<button type="button" class="mi" data-a="conta"><i class="ti ti-user"></i>Minha conta</button>'+
+   (D.premium?'':'<button type="button" class="mi" data-a="conta"><i class="ti ti-crown"></i>Ver premium</button>')+
+   '<button type="button" class="mi" data-a="outra"><i class="ti ti-users-plus"></i>Adicionar outra conta<small>Pago</small></button>'+
+   '<hr><button type="button" class="mi" data-a="sair"><i class="ti ti-logout"></i>Sair</button>';
+  $("mPerfil").querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){
+    var a=b.getAttribute("data-a");fecharMenus();
+    if(a==="atualizar"){ir("partidas");atualizar()}
+    else if(a==="outra"){ir("conta");var x=$("bAddConta");if(x)x.click()}
+    else if(a==="sair"){$("bSair").click()}
+    else ir(a);
+  }});
+  var av=avisos(), n2=$("sinoN");
+  n2.hidden=!av.length;n2.textContent=av.length;
+  $("mSino").innerHTML=av.length?av.map(function(x,i){return '<div class="av-i" data-g="'+x.go+'"><i class="ti '+x.ic+'"></i><div>'+esc(x.t)+'<span>'+esc(x.d)+'</span></div></div>'}).join(""):'<div class="vz2">Sem avisos novos.</div>';
+  $("mSino").querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){fecharMenus();ir(b.getAttribute("data-g"))}});
+}
+$("bSino").onclick=function(e){e.stopPropagation();abrirMenu("mSino")};
+$("bPerfil").onclick=function(e){e.stopPropagation();abrirMenu("mPerfil")};
+document.addEventListener("click",function(e){if(!e.target.closest(".dd"))fecharMenus()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")fecharMenus()});
+
+/* ---------- plano de ação até a Platina 1 ---------- */
+var PLANO=null;
+function carregarPlano(){
+  var b=$("planoBox"); if(!b)return;
+  if(PLANO){renderPlano();return}
+  b.innerHTML='<div class="carregando"><i class="ti ti-loader-2"></i>Montando o seu plano...</div>';
+  api("/api/plano",{}).then(function(x){
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){b.innerHTML='<div class="msg">'+esc(x.j.erro||"Erro.")+'</div>';return}
+    PLANO=x.j;renderPlano();
+  });
+}
+function renderPlano(){
+  var p=PLANO, b=$("planoBox"), atual=p.etapas[p.atual];
+  var topo='<div class="card" style="margin-bottom:14px"><h3><i class="ti ti-route"></i>Seu plano até a Platina 1</h3><p class="sub" style="margin:0">Você está no <b>'+esc(NOME_PT[atual.id]||atual.id)+'</b>. Foque em <b>um hábito por semana</b>. Quando você subir de elo, a próxima etapa aparece aqui.</p>'+(p.premium?'':'<div style="margin-top:12px"><button class="btn inline" type="button" onclick="ir(\'assinatura\')"><i class="ti ti-crown"></i> Ver o plano completo no premium</button></div>')+'</div>';
+  var et=p.etapas.map(function(e){
+    var pill=e.estado==="atual"?'<span class="pill">Você está aqui</span>':(e.estado==="feita"?'<span class="pill">Concluída</span>':'<span class="pill">Próxima</span>');
+    var corpo="";
+    if(p.premium){
+      corpo=e.metas.map(function(m){
+        var alvo=String(m.alvo).replace(".",","), val=(m.atual!==undefined)?String(m.atual).replace(".",","):"";
+        return '<div class="mb"><div class="t"><b>'+esc(m.nome)+'</b><span>'+(val?'você '+val+' · ':'')+'meta '+(m.maior?'':'até ')+alvo+'</span></div>'+(m.pct!==undefined?'<div class="b"><i style="width:'+m.pct+'%"></i></div>':'')+'</div>';
+      }).join("")+'<div class="hab">Hábitos desta etapa</div>'+e.habitos.map(function(it){
+        return '<div class="row" style="margin-bottom:2px;font-size:15px"><span class="sq neutro"></span><span>'+esc(it.label)+'</span></div>'+comoHtml(it);
+      }).join("");
+    }else{
+      corpo='<p class="sub" style="margin:0"><i class="ti ti-lock" style="color:var(--gold)"></i> '+e.mais+' hábitos com o passo a passo e as metas em números: no premium.</p>';
+    }
+    var cor=TIER_COR[NOME_PT[e.id]]||"#a78bfa";
+    return '<div class="card etp '+e.estado+'" style="border-color:'+cor+';box-shadow:0 0 28px '+cor+'33"><div class="etc" style="color:'+cor+'"><i class="ti ti-map-pin"></i>'+esc(e.titulo)+pill+'</div><div class="corpo">'+corpo+'</div></div>';
+  }).join("");
+  b.innerHTML=topo+et+'<p class="nota">'+esc(p.nota)+'</p>';
+}
+
+
+/* ---------- prêmios por subida de elo ---------- */
+var PREMIO=null;
+function carregarPremio(){
+  var b=$("premioBox"); if(!b)return;
+  b.innerHTML='<div class="carregando"><i class="ti ti-loader-2"></i>Conferindo o seu elo...</div>';
+  api("/api/premio",{}).then(function(x){
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){b.innerHTML='<div class="msg">'+esc(x.j.erro||"Erro.")+'</div>';return}
+    PREMIO=x.j;renderPremio();
+  });
+}
+function eloIni(c){
+  if(!c)return "";var p=c.split("_");return (NOME_PT[p[0]]||p[0])+" "+({"IV":4,"III":3,"II":2,"I":1}[p[1]]||"");
+}
+function fmtRP(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function barraProgresso(p){
+  var r=p.rank; if(!r||!r.tier_id)return "";
+  var idx=ORDEM.indexOf(r.tier_id); if(idx<0)return "";
+  var dv={"IV":0,"III":1,"II":2,"I":3}[r.div]; if(dv===undefined)dv=3;
+  var score=idx>=5?1900:idx*400+dv*100+Math.min(r.lp||0,99), FIM=1900;
+  var pct=Math.max(2,Math.min(100,Math.round(score*1000/FIM)/10));
+  var marcos=[[0,"IRON","Ferro"],[700,"BRONZE","Bronze 1"],[1100,"SILVER","Prata 1"],[1500,"GOLD","Ouro 1"],[1900,"PLATINUM","Platina 1"]];
+  var pts=marcos.map(function(m,i){
+    var x=m[0]*100/FIM, feito=score>=m[0], cor=TIER_COR[NOME_PT[m[1]]]||"#a78bfa";
+    return '<div class="pm'+(feito?' ok':'')+(i===0?' ini':'')+(i===marcos.length-1?' fim':'')+'" style="left:'+x+'%"><img src="'+emb(m[1])+'" alt=""><b style="color:'+(feito?cor:"var(--muted)")+'">'+m[2]+'</b></div>';
+  }).join("");
+  var falta=Math.max(0,FIM-score), divs=Math.ceil(falta/100);
+  var txt=idx>=4&&dv===3?'Você já está na Platina 1 ou acima. Parabéns!':(idx>=5?'Você passou da Platina. Parabéns!':'Faltam cerca de <b>'+divs+(divs===1?' divisão':' divisões')+'</b> para a Platina 1.');
+  return '<div class="card prog"><div class="ph"><div><small>Seu caminho até a Platina 1</small><b>Você está no '+esc((NOME_PT[r.tier_id]||r.tier_id)+' '+(({"IV":4,"III":3,"II":2,"I":1})[r.div]||""))+' · '+(r.lp||0)+' PDL</b></div><span class="pt">'+txt+'</span></div>'
+   +'<div class="pbar"><div class="pfill" style="width:'+pct+'%"></div><div class="peu" style="left:'+pct+'%"></div></div><div class="pmarcos">'+pts+'</div></div>';
+}
+function renderPremio(){
+  var p=PREMIO, b=$("premioBox"), cat=p.catalogo||[], est={};
+  (p.etapas||[]).forEach(function(e){est[e.n]=e});
+  var ini=(p.rank_ini||"").split("_")[0];
+  var totRP=cat.filter(function(c){return !(c.so_ferro&&p.elegivel&&ini!=="IRON")}).reduce(function(a,c){return a+c.rp},0);
+  var topo='<div class="card placa"><img src="/static/placa.jpg" alt="Placa metálica Couch GG"><div><h2><i class="ti ti-trophy ouro"></i> Suba de elo e ganhe <span class="ouro">prêmios de verdade</span></h2>'
+   +'<p class="sub" style="margin:0">Do Ferro à Platina 1, cada degrau que você sobe com o Couch GG vale RP. No topo, a <b>placa metálica Couch GG</b>, entregue em mãos. Prêmio por mérito: quem sobe, ganha.</p>'
+   +'<div class="tot"><span>Até <b>'+fmtRP(totRP)+' RP</b></span><span><b>1</b> skin do seu main</span><span><b>1</b> placa metálica</span></div></div></div>';
+  var cards=cat.map(function(c){
+    var cor=TIER_COR[NOME_PT[c.alvo]]||"#a78bfa", e=est[c.n]||{}, na=(c.so_ferro&&ini&&ini!=="IRON"&&p.elegivel);
+    var rp='<div class="rp" style="color:'+(c.placa?'var(--gold)':'inherit')+'">'+fmtRP(c.rp)+' <small>RP</small></div>';
+    var extra=c.placa?'<p class="ex ouro"><i class="ti ti-trophy"></i> + Placa metálica Couch GG</p>':(c.skin?'<p class="ex ouro"><i class="ti ti-shirt"></i> + 1 skin do seu main</p><p class="req" style="margin-top:2px">escolha até 975 RP</p>':'<p class="ex">&nbsp;</p>');
+    var st='';
+    if(p.elegivel&&!na){
+      if(e.estado==="entregue")st='<span class="st entregue"><i class="ti ti-check"></i> Entregue</span>';
+      else if(e.estado==="liberado")st='<span class="st liberado"><i class="ti ti-gift"></i> Liberado!</span>';
+      else if(e.estado==="espera"){
+        var f=[];if(e.falta_dias>0)f.push(e.falta_dias+" dia"+(e.falta_dias>1?"s":""));if(e.falta_meses>0)f.push(e.falta_meses+(e.falta_meses>1?" meses":" mês")+" pagos");if(e.pausado)f.push("renovar assinatura");
+        st='<span class="st espera">Falta: '+(f.join(" + ")||"conferência")+'</span>';
+      }else st='<span class="st">Próximo desafio</span>';
+    }
+    return '<div class="card deg'+(c.placa?' final':'')+(na?' na':'')+'" style="border-color:'+cor+'66"><span class="n">'+c.n+'</span>'
+      +'<img class="emb" src="/static/emblemas/'+c.alvo.toLowerCase()+'.png" alt="'+esc(NOME_PT[c.alvo]||c.alvo)+'">'
+      +'<div class="alvo" style="color:'+cor+'">CHEGAR AO '+esc((NOME_PT[c.alvo]||c.alvo).toUpperCase())+' 1</div>'+rp+extra
+      +'<div class="req">'+(na?'Não vale para quem entrou no Bronze':c.meses_exig+' meses pagos<br>manter o elo por '+p.segurar+' dias')+'</div>'+st+'</div>';
+  }).join("");
+  var meu;
+  if(p.sem_rank)meu='<div class="card meu"><i class="ti ti-info-circle ic"></i><div><b>Você ainda não tem elo na Solo/Duo.</b><p class="sub" style="margin:2px 0 0">Termine as partidas de classificação e volte aqui: o seu elo de entrada fica registrado a partir daí.</p></div></div>';
+  else if(!p.elegivel)meu='<div class="card meu"><i class="ti ti-info-circle ic"></i><div><b>Você entrou no Couch GG no '+esc(eloIni(p.rank_ini))+'.</b><p class="sub" style="margin:2px 0 0">Os prêmios são para quem começa no <b>Ferro</b> ou no <b>Bronze</b>. Da Prata para cima não participa da escada. O coach, o plano de ação e o checklist continuam valendo normalmente.</p></div></div>';
+  else meu='<div class="card meu"><i class="ti ti-ladder ic"></i><div><b>Você entrou no '+esc(eloIni(p.rank_ini))+' e tem '+p.meses+(p.meses===1?' mês pago':' meses pagos')+'.</b><p class="sub" style="margin:2px 0 0">Cada prêmio é liberado quando você chega ao elo, mantém por '+p.segurar+' dias e tem os meses de assinatura pagos indicados.</p>'+(p.premium?'':'<button class="btn inline" type="button" style="margin-top:10px" onclick="ir(&quot;assinatura&quot;)"><i class="ti ti-crown"></i> Assinar o premium para participar</button>')+'</div></div>';
+  var reg='<details class="card" style="margin-top:14px"><summary style="cursor:pointer;font-weight:700"><i class="ti ti-file-text"></i> Regras resumidas <span class="pill" style="margin-left:8px">em definição</span></summary><div class="sub" style="margin-top:10px;line-height:1.7">'
+   +'• Vale para quem entrou no Couch GG começando no <b>Ferro</b> ou no <b>Bronze</b> (qualquer divisão). Quem entra da Prata para cima não participa. O elo de entrada é registrado e não muda. Quem entra no Bronze não ganha o primeiro degrau.<br>'
+   +'• Cada prêmio é por mérito: você precisa <b>chegar ao elo</b>, <b>mantê-lo por '+(p.segurar||7)+' dias</b> e ter a <b>assinatura paga em dia</b> pelos meses indicados.<br>'
+   +'• Uma conta Riot por pessoa. Cada prêmio é entregue uma vez, mesmo que você caia e suba de novo.<br>'
+   +'• Conta comprada, boost ou conta compartilhada tira o direito aos prêmios.<br>'
+   +'• Reembolso ou contestação do pagamento cancela os prêmios ainda não entregues.<br>'
+   +'• A skin é escolhida entre as do seu campeão principal, até 975 RP. Se algum item sair da loja, o Couch GG troca por outro de valor equivalente.<br>'
+   +'• As regras podem mudar para novos assinantes, sem afetar quem já entrou. O regulamento completo será publicado antes do lançamento.</div></details>';
+  b.innerHTML=topo+barraProgresso(p)+'<div class="esc">'+cards+'</div>'+meu+reg;
+}
+
+/* ---------- pagamento: Pix dentro do app ---------- */
+var EU=null, pgPedido=null, pgTimer=null, pgLimite=0;
+function pgMostrar(qual){["pgForm","pgQr","pgOk"].forEach(function(i){$(i).hidden=(i!==qual)})}
+function pgParar(){if(pgTimer){clearInterval(pgTimer);pgTimer=null}}
+function pgAbrir(){
+  $("pgMsg").hidden=true;$("pgGerar").disabled=false;pgMostrar("pgForm");$("pgModal").hidden=false;
+  setTimeout(function(){$("pgNome").focus()},50);
+}
+function pgFechar(){pgParar();$("pgModal").hidden=true}
+$("pgFechar").onclick=pgFechar;
+$("pgModal").addEventListener("click",function(e){if(e.target===$("pgModal"))pgFechar()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("pgModal").hidden)pgFechar()});
+$("pgCpf").addEventListener("input",function(){var v=this.value.replace(/\D/g,"").slice(0,11);this.value=v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")});
+$("pgGerar").onclick=function(){
+  var b=$("pgGerar");b.disabled=true;$("pgMsg").hidden=true;
+  api("/api/pagar/pix",{nome:$("pgNome").value,email:$("pgEmail").value,telefone:$("pgFone").value,cpf:$("pgCpf").value}).then(function(x){
+    if(x.status===401){pgFechar();mostrarAuth();return}
+    if(!x.ok){b.disabled=false;msg($("pgMsg"),x.j.erro||"Erro.");return}
+    pgPedido=x.j.pedido;
+    $("pgImg").innerHTML=x.j.qr_svg||'<span style="color:#000;font-size:13px;text-align:center">Use o código abaixo (copia e cola)</span>';
+    $("pgValor").textContent=x.j.valor?("R$ "+String(x.j.valor).replace(".",",")):"R$ 27,00";
+    $("pgCopiar").onclick=function(){
+      var t=x.j.copia_cola, ok=function(){$("pgCopiar").innerHTML='<i class="ti ti-check"></i> Código copiado'};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+      else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+    };
+    $("pgCopiar").innerHTML='<i class="ti ti-copy"></i> Copiar código Pix';
+    $("pgEspera").innerHTML='<i class="ti ti-loader-2"></i> Aguardando o pagamento... a liberação é automática.';
+    pgMostrar("pgQr");pgLimite=Date.now()+30*60000;pgParar();
+    pgTimer=setInterval(pgConferir,3000);
+  });
+};
+function pgConferir(){
+  if(!pgPedido)return;
+  if(Date.now()>pgLimite){pgParar();$("pgEspera").textContent="O código expirou. Feche e gere um novo.";return}
+  api("/api/pagar/status",{pedido:pgPedido}).then(function(x){
+    if(x.status===401){pgFechar();mostrarAuth();return}
+    if(x.ok&&x.j.pago){pgParar();pgMostrar("pgOk");return}
+    if(x.ok&&x.j.encerrado){pgParar();$("pgEspera").textContent="Esse Pix foi cancelado. Feche e gere um novo."}
+  });
+}
+$("pgConcluir").onclick=function(){pgFechar();PLANO=null;LEVES={};entrar()};
+
+/* ---------- conta e assinatura ---------- */
+function renderConta(){
+  if(!EU)return;var pr=EU.plano==="premium";
+  $("cSelo").textContent=pr?"Premium":"Básico";$("cSelo").className="selo"+(pr?" on":"");
+  if(D&&D.icone!=null){$("cAv").src="https://ddragon.leagueoflegends.com/cdn/"+ver+"/img/profileicon/"+D.icone+".png";$("cAv").hidden=false}
+}
+var LISTA_BAS=["Números, elo e histórico das partidas","Checklist com 3 metas, conferido a cada partida","1 ponto de atenção por partida","1 análise com IA grátis"];
+var LISTA_PRE=[["ti-message-chatbot","Coach por conversa","Pergunte qualquer coisa a qualquer hora. Ele conhece as suas partidas."],["ti-sparkles","Análise com IA de qualquer partida","Entenda onde você perdeu a vantagem, partida por partida."],["ti-route","Plano de ação até a Platina 1","O caminho do seu elo atual até lá, em etapas."],["ti-target-arrow","Todos os pontos de atenção e até 5 metas","O que mais te faz perder, sem esconder nada."],["ti-trophy","Escada de prêmios","RP, skin e a placa metálica Couch GG para quem sobe de elo."]];
+function carregarAssinatura(){
+  var b=$("assBox");if(!EU){b.innerHTML="";return}
+  var pr=EU.plano==="premium", ate=EU.premium_ate?new Date(EU.premium_ate).toLocaleDateString("pt-BR"):null;
+  var topo=pr?'<div class="card ass-topo on"><i class="ti ti-circle-check ic"></i><div class="tx"><small>Seu plano</small><h2>Premium ativo</h2><p>'+(ate?'Acesso até <b>'+ate+'</b>. ':'')+'Tudo abaixo já está liberado na sua conta.</p></div></div>':'';
+  var bas='<div class="card pl"><div class="plh"><b>Básico</b><span class="plp">Grátis</span><small>Para conhecer o Couch GG</small></div>'
+    +'<ul class="plu">'+LISTA_BAS.map(function(t){return '<li><i class="ti ti-check"></i>'+t+'</li>'}).join("")+'</ul>'
+    +(pr?'':'<div class="plseu">Seu plano atual</div>')+'</div>';
+  var pre='<div class="card pl prem"><span class="plsel">Mais escolhido</span><div class="plh"><b>Premium</b><span class="plp"><em>R$</em> 27</span><small>por mês · menos de R$ 1 por dia · Pix, libera na hora</small></div>'
+    +'<p class="tudo">Tudo do Básico, e mais:</p>'
+    +'<ul class="plu vl">'+LISTA_PRE.map(function(t){return '<li><i class="ti '+t[0]+'"></i><div><b>'+t[1]+'</b><span>'+t[2]+'</span></div></li>'}).join("")+'</ul>'
+    +(pr?'<div class="plseu on"><i class="ti ti-circle-check"></i> Seu plano atual</div>':'<button class="btn" id="bAssinar" type="button"><i class="ti ti-qrcode"></i> Assinar premium</button><p class="nota" style="text-align:center;margin:8px 0 0">Pagamento seguro pela Cakto. Cancele quando quiser.</p>')+'</div>';
+  var valor='<div class="card valor"><i class="ti ti-scale"></i><div><b>Quanto vale ter um coach?</b><p>Uma hora com um coach particular pode passar de <b>R$ 300</b>. No Couch GG você tem o coach o mês inteiro, que lê todas as suas partidas, por <b>R$ 27</b>. O valor de uma hora paga quase 11 meses.</p></div></div>';
+  var hist='<div class="card"><h3><i class="ti ti-receipt"></i>Pagamentos</h3><div id="assHist" class="sub">Carregando...</div></div>';
+  b.innerHTML='<div class="asw">'+topo+'<div class="planos">'+bas+pre+'</div>'+valor+hist+'</div>';
+  if($("bAssinar"))$("bAssinar").onclick=pgAbrir;
+  api("/api/pagamentos").then(function(x){
+    var h=$("assHist");if(!h)return;
+    if(!x.ok||!x.j.itens||!x.j.itens.length){h.textContent="Nenhum pagamento ainda.";return}
+    h.className="";h.innerHTML=x.j.itens.map(function(i){
+      var ok=i.status==="paid", d=new Date(ok?i.pago:i.criado).toLocaleDateString("pt-BR");
+      return '<div class="ass-hist"><div>Premium <small>· pedido '+esc(i.ref)+' · '+d+'</small></div><span class="pill '+(ok?'ok':'pend')+'">'+(ok?'Pago':'Aguardando')+'</span></div>'}).join("");
+  });
+}
+/* ---------- build e runas (premium) ---------- */
+var BLD={meu:null,ini:[],passo:"meu",busca:"",t:null,seq:0};
+function carregarBuild(){
+  var b=$("buildBox"); if(!b)return;
+  if(!(EU&&EU.plano==="premium")){
+    b.removeAttribute("data-ok");
+    b.innerHTML='<div class="card dica"><i class="ti ti-lock"></i><div><b>Build e runas é do plano premium</b><span>Escolha o seu campeão e os inimigos e veja na hora o que comprar e quais runas ajustar contra o time deles.</span></div><button class="btn inline" type="button" onclick="ir(&quot;assinatura&quot;)"><i class="ti ti-crown"></i> Desbloquear premium</button></div>';
+    return;
+  }
+  if(b.getAttribute("data-ok")){bSlots();bGrade();return}
+  b.setAttribute("data-ok","1");
+  b.innerHTML='<div class="card"><h3><i class="ti ti-hammer"></i>Build e runas contra o time inimigo</h3>'
+   +'<p class="sub" style="margin:-6px 0 14px">Escolha o seu campeão e depois os inimigos (de 1 a 5). A resposta aparece sozinha.</p>'
+   +'<div id="bSlots" class="bslots"></div></div>'
+   +'<div id="bRes"></div>'
+   +'<div class="card"><h3 id="bTit"></h3><div class="filtros"><input type="text" id="bBusca" placeholder="Buscar campeão..." autocomplete="off"></div><div id="bGrade" class="grade"></div></div>';
+  $("bBusca").oninput=function(){BLD.busca=this.value;bGrade()};
+  $("bSlots").onclick=function(e){
+    var t=e.target.closest("[data-b]"); if(!t)return;
+    var w=t.getAttribute("data-b");
+    if(w==="meu"){BLD.passo="meu"}
+    else{var i=parseInt(w,10);if(BLD.ini[i]){BLD.ini.splice(i,1);bAgendar()}BLD.passo="ini"}
+    bSlots();bGrade();
+  };
+  $("bGrade").onclick=function(e){
+    var t=e.target.closest("[data-k]"); if(!t)return;
+    var k=t.getAttribute("data-k");
+    if(BLD.passo==="meu"){BLD.meu=k;BLD.passo="ini"}
+    else{
+      var i=BLD.ini.indexOf(k);
+      if(i>=0)BLD.ini.splice(i,1);else if(BLD.ini.length<5)BLD.ini.push(k);else return;
+    }
+    bSlots();bGrade();bAgendar();
+  };
+  bSlots();bGrade();
+}
+function bSlots(){
+  var el=$("bSlots"); if(!el)return;
+  var voce='<div class="bs meu'+(BLD.passo==="meu"?' ativo':'')+'" data-b="meu">'+(BLD.meu?'<img src="'+icone(BLD.meu)+'" alt="">':'<span class="qm">?</span>')+'<div><small>VOCÊ</small><b>'+(BLD.meu?esc(CH[BLD.meu]||BLD.meu):'Escolher')+'</b></div></div>';
+  var inim='';
+  for(var i=0;i<5;i++){
+    var k=BLD.ini[i];
+    inim+='<div class="bs ini'+(k?' cheio':'')+(BLD.passo==="ini"&&!k&&i===BLD.ini.length?' ativo':'')+'" data-b="'+i+'" title="'+(k?'Clique para tirar':'Inimigo '+(i+1))+'">'+(k?'<img src="'+icone(k)+'" alt=""><b>'+esc(CH[k]||k)+'</b><i class="ti ti-x"></i>':'<span class="qm">+</span><b>Inimigo '+(i+1)+'</b>')+'</div>';
+  }
+  el.innerHTML=voce+'<span class="vsx">VS</span><div class="binis">'+inim+'</div>';
+  var tit=$("bTit"); if(tit)tit.textContent=BLD.passo==="meu"?"Escolha o seu campeão":"Escolha os inimigos ("+BLD.ini.length+"/5)";
+}
+function bGrade(){
+  var g=$("bGrade"); if(!g)return;
+  var q=BLD.busca.trim().toLowerCase();
+  var ids=Object.keys(CH).filter(function(k){return !q||CH[k].toLowerCase().indexOf(q)>=0}).sort(function(a,b){return CH[a].localeCompare(CH[b])});
+  g.innerHTML=ids.length?ids.map(function(k){
+    var sel=(BLD.passo==="meu"?BLD.meu===k:BLD.ini.indexOf(k)>=0);
+    return '<div class="tile'+(sel?' sel':'')+'" data-k="'+k+'"><img src="'+icone(k)+'" loading="lazy" alt=""><span>'+esc(CH[k])+'</span></div>';
+  }).join(""):'<p class="sub">Nenhum campeão encontrado.</p>';
+}
+function bAgendar(){
+  clearTimeout(BLD.t);
+  if(!BLD.meu||!BLD.ini.length){$("bRes").innerHTML="";return}
+  $("bRes").innerHTML='<div class="carregando"><i class="ti ti-loader-2"></i>Montando a build...</div>';
+  BLD.t=setTimeout(bBuscar,300);
+}
+function bBuscar(){
+  var n=++BLD.seq;
+  api("/api/build",{meu:BLD.meu,inimigos:BLD.ini}).then(function(x){
+    if(n!==BLD.seq)return;
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){$("bRes").innerHTML='<div class="msg">'+esc(x.j.erro||"Erro.")+'</div>';return}
+    bResultado(x.j);
+  });
+}
+function bResultado(r){
+  var ic=function(id){return "https://ddragon.leagueoflegends.com/cdn/"+r.versao+"/img/item/"+id+".png"};
+  var itens=r.itens.map(function(it,i){return '<div class="bit"><span class="bn">'+(i+1)+'</span><img src="'+ic(it.id)+'" alt=""><div><b>'+esc(it.nome)+' <small>'+fmtRP(it.custo)+' ouro</small></b><span>'+esc(it.motivo)+'</span></div></div>'}).join("");
+  var runas=r.runas.length?r.runas.map(function(x){return '<div class="bit"><img src="https://ddragon.leagueoflegends.com/cdn/img/'+esc(x.icone)+'" alt=""><div><b>'+esc(x.nome)+'</b><span>'+esc(x.motivo)+'</span></div></div>'}).join(""):'<p class="sub">Nenhum ajuste de runa especial contra esse time. Use as suas de sempre.</p>';
+  $("bRes").innerHTML='<div class="card bres"><div class="bresumo"><b>'+esc(r.resumo)+'</b><div class="bdano"><i style="width:'+r.ap+'%"></i></div><small><span style="color:#a78bfa">Mágico '+r.ap+'%</span> · <span style="color:#f5c451">Físico '+(100-r.ap)+'%</span></small></div>'
+   +'<h4><i class="ti ti-shoe"></i> Botas</h4><div class="bit"><img src="'+ic(r.botas.id)+'" alt=""><div><b>'+esc(r.botas.nome)+'</b><span>'+esc(r.botas.motivo)+'</span></div></div>'
+   +'<h4><i class="ti ti-package"></i> O que comprar contra esse time</h4>'+itens
+   +'<h4><i class="ti ti-circle-dotted"></i> Runas para ajustar</h4>'+runas
+   +'<p class="bavis"><i class="ti ti-info-circle"></i> '+esc(r.aviso)+'</p></div>';
+}
+function renderPartidas2(){
+  var r=D.rank, rk=linhaRank(r,"SOLO/DUO")+linhaRank(r&&r.flex,"FLEX");
+  var camps=(D.camps||[]).map(function(c){
+    var w=Math.round(c.vitorias*100/c.jogos);
+    return '<div class="crow"><img src="'+icone(c.nome)+'" alt=""><div class="cn"><b>'+esc(c.nome)+'</b><span>'+String(c.cs_min).replace(".",",")+' CS/min</span></div><div class="ck"><b>'+String(c.kda).replace(".",",")+':1 KDA</b><span>'+String(c.k).replace(".",",")+' / '+String(c.d).replace(".",",")+' / '+String(c.a).replace(".",",")+'</span></div><div class="cw"><b class="'+(w>=50?"v":"d")+'">'+w+'%</b><span>'+c.jogos+(c.jogos===1?" jogo":" jogos")+'</span></div></div>';
+  }).join("");
+  var fl='<div class="fl">'+[["solo","Ranqueada Solo"],["normal","Normal"],["flex","Ranqueada Flex"]].map(function(f){return '<button type="button" class="ab'+(FILA===f[0]?' on':'')+'" data-f="'+f[0]+'" onclick="trocarFila(this.dataset.f)">'+f[1]+'</button>'}).join("")+'<div class="atu"><span id="atuTxt">'+textoAtualizado()+'</span><button type="button" id="bAtu" onclick="atualizar()"><i class="ti ti-refresh"></i>Atualizar</button></div></div>';
+  $("tabela").innerHTML='<div class="pg"><div class="pe"><div class="card"><h3><i class="ti ti-medal"></i>Ranqueadas</h3>'+rk+'</div><div class="card"><h3><i class="ti ti-swords"></i>Mais jogados</h3>'+camps+'</div></div><div><div class="card"><h3><i class="ti ti-history"></i>Partidas recentes</h3>'+fl+'<div class="lista-jogos">'+jogosDaFila()+'</div></div></div></div>';
+}
+
+/* ---------- coach ---------- */
+function add(tipo,texto,html){
+  var v=$("msgs"),d=document.createElement("div");d.className="m "+tipo;
+  if(html){d.innerHTML=fm(texto)}else{d.textContent=texto}
+  v.appendChild(d);v.scrollTop=v.scrollHeight;return d;
+}
+function pronto(on){$("texto").disabled=!on;$("bEnv").disabled=!on}
+function coachBloqueado(){
+  if($("msgs").childNodes.length)return;
+  add("u","Por que eu perco tanto no começo da partida?");
+  add("c","Olhando as suas partidas, o ponto que mais pesa é a primeira volta à base. Eu monto um plano de 3 passos para você testar na próxima partida.",true);
+  add("u","Analisa a minha última partida?");
+  add("c","Claro. Logo no começo houve uma morte que custou a vantagem de rota, e depois um objetivo perdido. Vamos por partes.",true);
+  document.querySelector(".chat").classList.add("fosco");$("coachTrava").hidden=false;
+}
+function iniciarChat(){
+  if(D&&!D.premium){coachBloqueado();return}
+  if(chatIniciado)return;
+  if(!D){add("c","Estou lendo suas partidas. Volte aqui em alguns segundos.");return}
+  chatIniciado=true;
+  add("c","Oi! Li suas últimas "+D.stats.jogos+" partidas. Pode me perguntar o que quiser sobre elas, ou use uma sugestão abaixo.");
+  $("sug").innerHTML="";
+  var p=document.createElement("button");p.type="button";p.className="prem";p.textContent="Analisar minha última partida · Premium";p.onclick=ultima;$("sug").appendChild(p);
+  ["Qual é o meu maior problema?","Monte um plano para as próximas 5 partidas"].forEach(function(t){
+    var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){enviar(t)};$("sug").appendChild(b);
+  });
+}
+function enviar(t){
+  if(!sid||!t.trim())return;
+  add("u",t);historico.push({role:"user",content:t});$("texto").value="";pronto(false);
+  var esp=add("c","Pensando...");
+  api("/api/chat",{sid:sid,messages:historico}).then(function(x){
+    esp.remove();
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){add("e",x.j.erro||"Erro.");historico.pop();pronto(true);return}
+    historico.push({role:"assistant",content:x.j.resposta});add("c",x.j.resposta,true);pronto(true);$("texto").focus();
+  });
+}
+function ultima(mid){
+  if(!sid){return}
+  iniciarChat();
+  add("u",mid?"Analisar esta partida":"Analisar minha última partida");pronto(false);
+  var esp=add("c","Lendo sua última partida minuto a minuto. Leva uns 10 segundos...");
+  api("/api/ultima",{sid:sid,mid:mid}).then(function(x){
+    esp.remove();
+    if(x.status===401){mostrarAuth();return}
+    if(!x.ok){add("e",x.j.erro||"Erro.");pronto(true);return}
+    historico.push({role:"user",content:x.j.pedido});historico.push({role:"assistant",content:x.j.resposta});
+    setTimeout(function(){addFocoBtn(x.j.mid)},0);
+    add("c",x.j.resposta,true);pronto(true);
+  });
+}
+$("env").addEventListener("submit",function(e){e.preventDefault();enviar($("texto").value)});
+
+/* ---------- conta ---------- */
+$("bAddConta").onclick=function(){api("/api/contas/adicionar",{}).then(function(x){msg($("contaMsg"),x.j.erro||"Erro.")})};
+$("fTroca").addEventListener("submit",function(e){
+  e.preventDefault();var m=$("trocaMsg");
+  if($("tNova").value!==$("tNova2").value){msg(m,"As senhas novas não são iguais.");return}
+  api("/api/senha/trocar",{atual:$("tAtual").value,nova:$("tNova").value}).then(function(x){
+    if(!x.ok){msg(m,x.j.erro||"Erro.");return}
+    $("tAtual").value="";$("tNova").value="";$("tNova2").value="";msg(m,"Senha trocada. Nos outros aparelhos você vai precisar entrar de novo.",true);
+  });
+});
+$("bSair").onclick=function(){api("/api/logout",{}).then(function(){abaAuth(false);mostrarAuth()})};
+
+/* ---------- início ---------- */
+api("/api/eu").then(function(x){if(x.ok){entrar()}else{mostrarAuth()}});
+</script>
+</body>
+</html>
